@@ -180,6 +180,8 @@
                 <select id="lang-selector" onchange="changeLanguage(this.value)" class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-xl px-1.5 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-pink-500">
                     <option value="ja">🇯🇵 日本語</option>
                     <option value="en">🇬🇧 EN</option>
+                    <option value="zh-CN">🇨🇳 简体中文</option>
+                    <option value="zh-TW">🇹🇼 繁體中文</option>
                     <option value="ko">🇰🇷 한국어</option>
                     <option value="th">🇹🇭 ไทย</option>
                     <option value="fr">🇫🇷 FR</option>
@@ -1160,6 +1162,60 @@
                 guideStep3Title: "3. Copy & Open Form", guideStep3Desc: "Paste the streamer's form URL and copy text to your clipboard.",
                 guideStep4Title: "4. Paste & Send", guideStep4Desc: "Paste into the opened Google Form and submit!"
             },
+            "zh-CN": {
+                navAnime: "动画", navAnimeMovie: "剧场版动画", navMovie: "电影", navManga: "漫画",
+                navGoods: "好物推荐", navArchive: "数据统计", navMypage: "我的主页", navGuide: "使用指南・主播",
+                mobAnime: "动画", mobAnimeMovie: "剧场版", mobMovie: "电影", mobManga: "漫画", mobGoods: "好物", mobArchive: "统计", mobMypage: "我的", mobGuide: "❓ 指南・主播",
+                blurOff: "模糊 OFF", blurOn: "模糊 ON", btnSaveImage: "保存图片",
+                sidebarInfoTitle: "档案信息设置", labelCreator: "主播 / 观众昵称", labelSubtitle: "档案副标题",
+                streamBoxTitle: "直播防剧透・模糊保护", streamWelcomeBadge: "欢迎直播使用！", streamBoxDesc: "直播时可一键模糊剧透或敏感封面；未看过的类型可点击卡片右上角开关设为 OFF（跳过）。", globalBlurLabel: "全图模糊",
+                resetBoxTitle: "操作・批量设置", btnSample: "加载示例", btnReset: "重置当前标签页", defaultSubtitleText: "未设置标题",
+                footerGenerator: "#推活脑内档案 官方生成器", footerTerms: "使用条款・直播规范", bottomBannerHint: "填写完成后发送至主播的 Google 表单参与互动吧！（设为 OFF 的项目会自动排除）", bottomBannerBtn: "提交回答至企划",
+                goodsHeaderTitle: "好物推荐档案", goodsHeaderDesc: "将零食、甜点、美食、季节好物等爱用品制作成专属推荐卡片！", btnAddGoods: "添加商品",
+                archiveHeaderTitle: "主播专用数据统计面板", archiveHeaderDesc: "导入 Google 表格公开 CSV 链接或本地 CSV 文件即可自动统计！", btnLoadSampleStats: "显示示例统计",
+                csvUrlLabel: "Google 表格公开 CSV 链接", btnLoadCsv: "读取 CSV", localFileLabel: "本地文件:", btnResetStats: "重置统计",
+                statListeners: "累计参与观众数", unitPersons: "人", statTopWork: "人气第1名作品", statUncalculated: "未统计", statGoodsCount: "已登记商品数", unitItems: "件",
+                rankingTitle: "🏆 观众人气作品排行榜 TOP 5", rankingPlaceholder: "导入 CSV 数据后将在此处显示排行榜。",
+                mypageNoticeTitle: "【完全免费・非营利・隐私安全宣言】", mypageNoticeDesc: "本工具为个人开发的完全免费网页应用，无付费项目、无广告、无需注册，绝不收集或向外部发送个人数据。所有档案仅安全保存在您的本地浏览器中。",
+                mypageDataTitle: "浏览器本地保存数据", btnManualSave: "手动保存当前档案至浏览器", btnJsonExport: "导出 JSON", labelJsonImport: "导入已保存的 JSON 文件:",
+                submitModalTitle: "发送回答至 Google 表单", labelFormUrl: "主播的 Google 表单链接（请粘贴主播分享的链接）", formAnonDesc: "勾选“匿名提交”后，昵称将自动替换为“匿名希望”。（设为 OFF 的分类会自动排除）", labelPreview: "自动复制的回答文本预览", btnCancel: "取消", btnCopyAndOpen: "【1】复制并打开表单",
+                candidateModalTitle: "选择封面图片（候选列表）", labelTitleInput: "作品・商品名称（输入即可实时搜索并显示候选）", btnCandidates: "候选列表", labelCoverUrl: "封面图片 (URL)", imgPreviewText: "图片预览", labelComment: "推荐理由", btnSave: "保存",
+                goodsModalHeader: "添加・编辑推荐商品", labelCategory: "分类设置", catCustom: "✏️ 自定义输入", labelGoodsTitle: "商品名称（支持实时搜索与候选匹配）", btnAutoSearch: "自动搜图", labelGoodsImg: "商品图片 URL", labelGoodsNote: "价格区间 / 购买渠道备注", labelGoodsComment: "推荐亮点",
+                guideModalTitle: "使用说明＆主播配置指南", termsModalTitle: "使用条款・直播使用规范", terms1Title: "①【欢迎直播使用】", terms1Desc: "本工具专为 VTuber 及主播打造，非常欢迎在 YouTube、Twitch、B站等直播或视频制作中自由使用！",
+                terms2Title: "②【完全免费・本地保存】", terms2Desc: "本工具为完全非营利的免费工具，所有输入数据仅保存在您的浏览器本地，不会上传至外部服务器。",
+                guideHeading1: "Google 表单回答・参与企划的简单 4 步",
+                guideStep1Title: "创建档案（未看类型可设为 OFF）", guideStep1Desc: "点击卡片登记喜欢的作品或商品；未看过的类型可点击卡片右上角开关设为 OFF（跳过）。",
+                guideStep2Title: "点击“提交回答至企划”", guideStep2Desc: "点击页面底部的提交按钮，系统会自动将所有 ON 状态的项目整理为清晰文本。",
+                guideStep3Title: "【1】复制并打开表单", guideStep3Desc: "粘贴主播的表单链接并点击按钮，回答文本将自动复制并打开 Google 表单。",
+                guideStep4Title: "【2】在表单中粘贴并提交！", guideStep4Desc: "在打开的表单输入框中按 Ctrl + V（手机长按→粘贴）并点击提交即完成！"
+            },
+            "zh-TW": {
+                navAnime: "動畫", navAnimeMovie: "劇場版動畫", navMovie: "電影", navManga: "漫畫",
+                navGoods: "推薦好物", navArchive: "數據統計", navMypage: "我的主頁", navGuide: "使用說明・實況主",
+                mobAnime: "動畫", mobAnimeMovie: "劇場版", mobMovie: "電影", mobManga: "漫畫", mobGoods: "好物", mobArchive: "統計", mobMypage: "我的", mobGuide: "❓ 說明・實況主",
+                blurOff: "模糊 OFF", blurOn: "模糊 ON", btnSaveImage: "儲存圖片",
+                sidebarInfoTitle: "檔案資訊設定", labelCreator: "實況主 / 觀眾暱稱", labelSubtitle: "檔案副標題",
+                streamBoxTitle: "實況防劇透・模糊保護", streamWelcomeBadge: "歡迎實況使用！", streamBoxDesc: "實況時可一鍵模糊劇透或敏感圖片；沒看過的類型可點擊卡片右上角開關設為 OFF（跳過）。", globalBlurLabel: "全圖模糊",
+                resetBoxTitle: "操作・批次設定", btnSample: "載入範例", btnReset: "重設目前分頁", defaultSubtitleText: "未設定標題",
+                footerGenerator: "#推活腦內檔案 官方生成器", footerTerms: "使用條款・實況規範", bottomBannerHint: "填寫完成後傳送至實況主的 Google 表單參與企劃吧！（設為 OFF 的項目會自動排除）", bottomBannerBtn: "傳送回答至企劃",
+                goodsHeaderTitle: "推薦好物檔案", goodsHeaderDesc: "將零食、甜點、美食、季節好物等愛用品製作成專屬推薦卡片！", btnAddGoods: "新增商品",
+                archiveHeaderTitle: "實況主專用數據統計儀表板", archiveHeaderDesc: "匯入 Google 試算表公開 CSV 網址或本機 CSV 檔案即可自動統計！", btnLoadSampleStats: "顯示範例統計",
+                csvUrlLabel: "Google 試算表公開 CSV 網址", btnLoadCsv: "讀取 CSV", localFileLabel: "本機檔案:", btnResetStats: "重設統計",
+                statListeners: "累計參與觀眾數", unitPersons: "人", statTopWork: "人氣第1名作品", statUncalculated: "尚未統計", statGoodsCount: "已登記商品數", unitItems: "件",
+                rankingTitle: "🏆 觀眾人氣作品排行榜 TOP 5", rankingPlaceholder: "匯入 CSV 資料後將在此顯示排行榜。",
+                mypageNoticeTitle: "【完全免費・非營利・隱私安全宣言】", mypageNoticeDesc: "本工具為個人開發的完全免費網頁工具，無付費項目、無廣告、無需註冊，絕不收集或向外部傳送個人資料。所有檔案僅安全儲存在您的瀏覽器本機中。",
+                mypageDataTitle: "瀏覽器本機儲存資料", btnManualSave: "手動儲存目前檔案至瀏覽器", btnJsonExport: "匯出 JSON", labelJsonImport: "匯入已儲存的 JSON 檔案:",
+                submitModalTitle: "傳送回答至 Google 表單", labelFormUrl: "實況主的 Google 表單網址（請貼上實況主分享的連結）", formAnonDesc: "勾選「匿名傳送」後，暱稱將自動替換為「匿名希望」。（設為 OFF 的分類會自動排除）", labelPreview: "自動複製的回答文字預覽", btnCancel: "取消", btnCopyAndOpen: "【1】複製並開啟表單",
+                candidateModalTitle: "選擇封面圖片（候選清單）", labelTitleInput: "作品・商品名稱（輸入即可即時搜尋並顯示候選）", btnCandidates: "候選清單", labelCoverUrl: "封面圖片 (URL)", imgPreviewText: "圖片預覽", labelComment: "推薦理由", btnSave: "儲存",
+                goodsModalHeader: "新增・編輯推薦商品", labelCategory: "分類設定", catCustom: "✏️ 自訂輸入", labelGoodsTitle: "商品名稱（支援即時搜尋與候選配對）", btnAutoSearch: "自動搜尋圖片", labelGoodsImg: "商品圖片 URL", labelGoodsNote: "價格區間 / 購買通路備註", labelGoodsComment: "推薦亮點",
+                guideModalTitle: "使用說明＆實況主設定指南", termsModalTitle: "使用條款・實況使用規範", terms1Title: "①【歡迎實況使用】", terms1Desc: "本工具專為 VTuber 及實況主打造，非常歡迎在 YouTube、Twitch 等直播或影片製作中自由使用！",
+                terms2Title: "②【完全免費・本機儲存】", terms2Desc: "本工具為完全非營利的免費工具，所有輸入資料僅儲存在您的瀏覽器本機，不會上傳至外部伺服器。",
+                guideHeading1: "Google 表單回答・參與企劃的簡單 4 步驟",
+                guideStep1Title: "建立檔案（沒看過的類型可設為 OFF）", guideStep1Desc: "點擊卡片登記喜歡的作品或商品；沒看過的類型可點擊卡片右上角開關設為 OFF（跳過）。",
+                guideStep2Title: "點擊「傳送回答至企劃」", guideStep2Desc: "點擊頁面底部的傳送按鈕，系統會自動將所有 ON 狀態的項目整理為清晰文字。",
+                guideStep3Title: "【1】複製並開啟表單", guideStep3Desc: "貼上實況主的表單網址並點擊按鈕，回答文字將自動複製並開啟 Google 表單。",
+                guideStep4Title: "【2】在表單中貼上並送出！", guideStep4Desc: "在開啟的表單輸入欄中按 Ctrl + V（手機長按→貼上）並點擊送出即完成！"
+            },
             ko: {
                 navAnime: "애니", navAnimeMovie: "극장판 애니", navMovie: "영화", navManga: "만화",
                 navGoods: "추천 상품", navArchive: "아카이브", navMypage: "마이페이지", navGuide: "가이드",
@@ -1275,6 +1331,8 @@
             anime: {
                 ja: ["最推し", "長寿アニメ", "青春", "恋愛", "異世界", "鬱", "スポーツ", "感動", "アクション", "ロボット・SF", "グルメ・料理", "ホラー", "ミステリー", "癒し系", "ギャグ", "百合・BL", "歴史・時代劇", "大人向け（18禁）"],
                 en: ["Top Favorite", "Long-Running", "Youth", "Romance", "Isekai", "Dark/Depressing", "Sports", "Emotional", "Action", "Mecha/Sci-Fi", "Gourmet/Cooking", "Horror", "Mystery", "Relaxing/Healing", "Comedy", "Yuri/BL", "Historical", "Mature (18+)"],
+                "zh-CN": ["最推神作", "长寿动画", "青春", "恋爱", "异世界", "致郁", "运动", "感动", "动作", "机战・科幻", "美食・料理", "恐怖", "推理悬疑", "治愈系", "搞笑", "百合・BL", "历史・时代剧", "成人向（18禁）"],
+                "zh-TW": ["摯愛神作", "長壽動畫", "青春", "戀愛", "異世界", "致鬱", "運動", "感動", "動作", "機戰・科幻", "美食・料理", "恐怖", "推理懸疑", "治癒系", "搞笑", "百合・BL", "歷史・時代劇", "成人向（18禁）"],
                 ko: ["최애작", "장수 애니", "청춘", "연애/로맨스", "이세계", "우울/피폐", "스포츠", "감동", "액션", "로봇/SF", "요리/음식", "공포/호러", "미스터리", "힐링", "개그", "백합/BL", "역사/시대극", "성인용 (18금)"],
                 th: ["เรื่องโปรดที่สุด", "เรื่องยาว", "วัยรุ่น", "โรแมนติก", "ต่างโลก", "ดาร์ก/ดึงดราม่า", "กีฬา", "ซาบซึ้งกินใจ", "แอ็กชัน", "หุ่นยนต์/ไซไฟ", "ทำอาหาร", "สยองขวัญ", "ปริศนา", "ผ่อนคลาย/ฮีลใจ", "ตลก", "ยูริ/BL", "ประวัติศาสตร์", "สำหรับผู้ใหญ่ (18+)"],
                 fr: ["Coup de Cœur", "Longue Série", "Jeunesse", "Romance", "Isekai", "Sombre/Émotionnel", "Sport", "Émouvant", "Action", "Mecha/SF", "Cuisine", "Horreur", "Mystère", "Relaxant", "Comédie", "Yuri/BL", "Historique", "Pour Adultes (18+)"],
@@ -1283,6 +1341,8 @@
             animemovie: {
                 ja: ["最推し", "長寿アニメ", "青春", "恋愛", "異世界", "鬱", "スポーツ", "感動", "アクション", "ロボット・SF", "グルメ・料理", "ホラー", "ミステリー", "癒し系", "ギャグ", "百合・BL", "歴史・時代劇", "ミュージカル・音楽"],
                 en: ["Top Favorite", "Long-Running", "Youth", "Romance", "Isekai", "Dark/Depressing", "Sports", "Emotional", "Action", "Mecha/Sci-Fi", "Gourmet/Cooking", "Horror", "Mystery", "Relaxing/Healing", "Comedy", "Yuri/BL", "Historical", "Musical / Music"],
+                "zh-CN": ["最推神作", "长寿系列", "青春", "恋爱", "异世界", "致郁", "运动", "感动", "动作", "机战・科幻", "美食・料理", "恐怖", "推理悬疑", "治愈系", "搞笑", "百合・BL", "历史・时代剧", "歌舞・音乐"],
+                "zh-TW": ["摯愛神作", "長壽系列", "青春", "戀愛", "異世界", "致鬱", "運動", "感動", "動作", "機戰・科幻", "美食・料理", "恐怖", "推理懸疑", "治癒系", "搞笑", "百合・BL", "歷史・時代劇", "歌舞・音樂"],
                 ko: ["최애작", "장수 애니", "청춘", "연애/로맨스", "이세계", "우울/피폐", "스포츠", "감동", "액션", "로봇/SF", "요리/음식", "공포/호러", "미스터리", "힐링", "개그", "백합/BL", "역사/시대극", "뮤지컬/음악"],
                 th: ["เรื่องโปรดที่สุด", "เรื่องยาว", "วัยรุ่น", "โรแมนติก", "ต่างโลก", "ดาร์ก/ดึงดราม่า", "กีฬา", "ซาบซึ้งกินใจ", "แอ็กชัน", "หุ่นยนต์/ไซไฟ", "ทำอาหาร", "สยองขวัญ", "ปริศนา", "ผ่อนคลาย/ฮีลใจ", "ตลก", "ยูริ/BL", "ประวัติศาสตร์", "มิวสิเคิล/ดนตรี"],
                 fr: ["Coup de Cœur", "Longue Série", "Jeunesse", "Romance", "Isekai", "Sombre/Émotionnel", "Sport", "Émouvant", "Action", "Mecha/SF", "Cuisine", "Horreur", "Mystère", "Relaxant", "Comédie", "Yuri/BL", "Historique", "Comédie Musicale / Musique"],
@@ -1291,6 +1351,8 @@
             movie: {
                 ja: ["最推し", "長寿アニメ", "青春", "恋愛", "異世界", "鬱", "スポーツ", "感動", "アクション", "ロボット・SF", "グルメ・料理", "ホラー", "ミステリー", "癒し系", "ギャグ", "百合・BL", "歴史・時代劇", "ミュージカル・音楽"],
                 en: ["Top Favorite", "Long-Running", "Youth", "Romance", "Isekai", "Dark/Depressing", "Sports", "Emotional", "Action", "Mecha/Sci-Fi", "Gourmet/Cooking", "Horror", "Mystery", "Relaxing/Healing", "Comedy", "Yuri/BL", "Historical", "Musical / Music"],
+                "zh-CN": ["最推神作", "长寿系列", "青春", "恋爱", "奇幻异界", "致郁", "运动", "感动", "动作", "机甲・科幻", "美食・料理", "恐怖", "推理悬疑", "治愈系", "喜剧", "百合・BL", "历史・古装", "歌舞・音乐"],
+                "zh-TW": ["摯愛神作", "長壽系列", "青春", "戀愛", "奇幻異界", "致鬱", "運動", "感動", "動作", "機甲・科幻", "美食・料理", "恐怖", "推理懸疑", "治癒系", "喜劇", "百合・BL", "歷史・古裝", "歌舞・音樂"],
                 ko: ["최애작", "장수 애니", "청춘", "연애/로맨스", "이세계", "우울/피폐", "스포츠", "감동", "액션", "로봇/SF", "요리/음식", "공포/호러", "미스터리", "힐링", "개그", "백합/BL", "역사/시대극", "뮤지컬/음악"],
                 th: ["เรื่องโปรดที่สุด", "เรื่องยาว", "วัยรุ่น", "โรแมนติก", "ต่างโลก", "ดาร์ก/ดึงดราม่า", "กีฬา", "ซาบซึ้งกินใจ", "แอ็กชัน", "หุ่นยนต์/ไซไฟ", "ทำอาหาร", "สยองขวัญ", "ปริศนา", "ผ่อนคลาย/ฮีลใจ", "ตลก", "ยูริ/BL", "ประวัติศาสตร์", "มิวสิเคิล/ดนตรี"],
                 fr: ["Coup de Cœur", "Longue Série", "Jeunesse", "Romance", "Isekai", "Sombre/Émotionnel", "Sport", "Émouvant", "Action", "Mecha/SF", "Cuisine", "Horreur", "Mystère", "Relaxant", "Comédie", "Yuri/BL", "Historique", "Comédie Musicale / Musique"],
@@ -1299,6 +1361,8 @@
             manga: {
                 ja: ["最推し", "長寿アニメ", "青春", "恋愛", "異世界", "鬱", "スポーツ", "感動", "アクション", "ロボット・SF", "グルメ・料理", "ホラー", "ミステリー", "癒し系", "ギャグ", "百合・BL", "歴史・時代劇", "大人向け（18禁）"],
                 en: ["Top Favorite", "Long-Running", "Youth", "Romance", "Isekai", "Dark/Depressing", "Sports", "Emotional", "Action", "Mecha/Sci-Fi", "Gourmet/Cooking", "Horror", "Mystery", "Relaxing/Healing", "Comedy", "Yuri/BL", "Historical", "Mature (18+)"],
+                "zh-CN": ["最推神作", "长篇连载", "青春", "恋爱", "异世界", "致郁", "运动", "感动", "动作", "机战・科幻", "美食・料理", "恐怖", "推理悬疑", "治愈系", "搞笑", "百合・BL", "历史・时代剧", "成人向（18禁）"],
+                "zh-TW": ["摯愛神作", "長篇連載", "青春", "戀愛", "異世界", "致鬱", "運動", "感動", "動作", "機戰・科幻", "美食・料理", "恐怖", "推理懸疑", "治癒系", "搞笑", "百合・BL", "歷史・時代劇", "成人向（18禁）"],
                 ko: ["최애작", "장수 애니", "청춘", "연애/로맨스", "이세계", "우울/피폐", "스포츠", "감동", "액션", "로봇/SF", "요리/음식", "공포/호러", "미스터리", "힐링", "개그", "백합/BL", "역사/시대극", "성인용 (18금)"],
                 th: ["เรื่องโปรดที่สุด", "เรื่องยาว", "วัยรุ่น", "โรแมนติก", "ต่างโลก", "ดาร์ก/ดึงดราม่า", "กีฬา", "ซาบซึ้งกินใจ", "แอ็กชัน", "หุ่นยนต์/ไซไฟ", "ทำอาหาร", "สยองขวัญ", "ปริศนา", "ผ่อนคลาย/ฮีลใจ", "ตลก", "ยูริ/BL", "ประวัติศาสตร์", "สำหรับผู้ใหญ่ (18+)"],
                 fr: ["Coup de Cœur", "Longue Série", "Jeunesse", "Romance", "Isekai", "Sombre/Émotionnel", "Sport", "Émouvant", "Action", "Mecha/SF", "Cuisine", "Horreur", "Mystère", "Relaxant", "Comédie", "Yuri/BL", "Historique", "Pour Adultes (18+)"],
@@ -1642,7 +1706,7 @@
                 }
             }
 
-            const langCodeMap = { ja: 'ja-JP', en: 'en-US', ko: 'ko-KR', th: 'th-TH', fr: 'fr-FR', es: 'es-ES' };
+            const langCodeMap = { ja: 'ja-JP', en: 'en-US', 'zh-CN': 'zh-CN', 'zh-TW': 'zh-TW', ko: 'ko-KR', th: 'th-TH', fr: 'fr-FR', es: 'es-ES' };
             const apiLang = langCodeMap[currentLang] || 'ja-JP';
 
             try {
