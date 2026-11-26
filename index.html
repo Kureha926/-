@@ -362,9 +362,14 @@
                         <h2 id="viewer-catalog-title" class="text-lg sm:text-2xl font-black tracking-tight">リスナーのおすすめ商品カタログ</h2>
                         <p class="text-xs text-white/90">共有されたおすすめ商品リストです。「商品ページを見る」から各通販サイトへ移動できます。</p>
                     </div>
-                    <button onclick="exitGoodsViewerMode()" class="px-4 py-2.5 bg-white text-pink-600 hover:bg-pink-50 font-black text-xs rounded-2xl shadow-md transition shrink-0 flex items-center gap-1.5">
-                        <i class="fa-solid fa-pen-to-square"></i> <span>自分の編集画面に戻る</span>
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="toggleSharedGoodsTranslation()" id="btn-toggle-goods-translation" class="px-4 py-2.5 bg-black/30 hover:bg-black/45 text-white border border-white/30 font-black text-xs rounded-2xl shadow-md transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-language"></i> <span id="btn-toggle-goods-translation-text">日本語に翻訳</span>
+                        </button>
+                        <button onclick="exitGoodsViewerMode()" class="px-4 py-2.5 bg-white text-pink-600 hover:bg-pink-50 font-black text-xs rounded-2xl shadow-md transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen-to-square"></i> <span>自分の編集画面に戻る</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="glass-card p-4 sm:p-6 rounded-3xl space-y-5">
@@ -470,140 +475,80 @@
                 </div>
             </div>
 
-            <!-- SECTION 3: STREAMER ARCHIVE & ANALYTICS DASHBOARD -->
+            <!-- SECTION 3: ARCHIVE ANALYTICS DASHBOARD -->
             <div id="section-archive-view" class="hidden space-y-6">
-                
-                <!-- CSV Data Loader Card -->
                 <div class="glass-card p-4 sm:p-6 rounded-3xl space-y-5">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div>
                             <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
-                                <i class="fa-solid fa-chart-pie text-pink-500"></i>
-                                <span data-i18n="archiveHeaderTitle">配信者向け統計ダッシュボード</span>
+                                <i class="fa-solid fa-chart-pie text-pink-500"></i> <span data-i18n="archiveHeaderTitle">配信者向け統計ダッシュボード</span>
                             </h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="archiveHeaderDesc">
-                                Googleスプレッドシート公開CSV URLまたはCSVファイル読込で自動集計！
-                            </p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="archiveHeaderDesc">Googleスプレッドシート公開CSV URLまたはCSVファイル読込で自動集計！</p>
                         </div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <button onclick="loadSampleStats()" class="px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-flask"></i>
-                                <span data-i18n="btnLoadSampleStats">サンプル統計を表示</span>
-                            </button>
-                            <button onclick="openGuideModal('streamer')" class="px-3.5 py-2 bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-400/40 font-bold text-xs rounded-xl transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-book-open"></i>
-                                <span>CSV公開手順を見る</span>
-                            </button>
-                        </div>
+                        <button onclick="loadSampleArchiveData()" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-pink-500 hover:from-amber-600 hover:to-pink-600 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="btnLoadSampleStats">サンプル統計を表示</span>
+                        </button>
                     </div>
 
-                    <!-- CSV URL & Local File Input Box -->
-                    <div class="p-4 bg-slate-50 dark:bg-slate-950/80 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+                    <!-- CSV Loader Box -->
+                    <div class="p-4 bg-slate-50 dark:bg-slate-950/70 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
                         <div>
-                            <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1.5" data-i18n="csvUrlLabel">
-                                Googleスプレッドシート公開CSV URL
-                            </label>
+                            <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1" data-i18n="csvUrlLabel">Googleスプレッドシート公開CSV URL</label>
                             <div class="flex flex-col sm:flex-row gap-2">
-                                <input type="url" id="csv-url-input" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="flex-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-pink-500">
-                                <button onclick="fetchSheetCsvData()" class="px-5 py-2.5 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-black rounded-xl text-xs shadow-md transition flex items-center justify-center gap-1.5 shrink-0">
-                                    <i class="fa-solid fa-cloud-arrow-down"></i>
-                                    <span data-i18n="btnLoadCsv">CSV読込</span>
-                                </button>
+                                <input type="url" id="archive-csv-url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="flex-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 focus:outline-none focus:border-pink-500">
+                                <button onclick="fetchArchiveCsvFromUrl()" class="px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-xl shadow-sm transition shrink-0" data-i18n="btnLoadCsv">CSV読込</button>
                             </div>
                         </div>
-
-                        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <span class="font-bold text-slate-500 dark:text-slate-400" data-i18n="localFileLabel">ローカルファイル:</span>
-                                <input type="file" id="csv-file-upload" accept=".csv,text/csv" onchange="handleLocalCsvUpload(event)" class="text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-pink-500/10 file:text-pink-600 hover:file:bg-pink-500/20">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-slate-500" data-i18n="localFileLabel">ローカルファイル:</span>
+                                <input type="file" id="archive-csv-file" accept=".csv" onchange="handleArchiveCsvFileUpload(event)" class="text-xs text-slate-500 file:mr-2 file:py-1 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-purple-500/10 file:text-purple-600 hover:file:bg-purple-500/20">
                             </div>
-                            <button onclick="clearCsvStats()" class="px-3 py-1.5 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800/40 rounded-xl text-xs font-bold transition flex items-center gap-1 shrink-0">
-                                <i class="fa-solid fa-rotate-left"></i>
-                                <span data-i18n="btnResetStats">集計リセット</span>
-                            </button>
+                            <button onclick="resetArchiveStats()" class="px-3 py-1.5 bg-slate-200 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-600 dark:text-slate-300 rounded-xl font-bold transition" data-i18n="btnResetStats">集計リセット</button>
                         </div>
                     </div>
 
-                    <!-- Summary KPI Cards (3 Columns) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-                        <div class="p-4 rounded-2xl bg-gradient-to-br from-pink-500/10 to-rose-500/10 border border-pink-300/40 dark:border-pink-800/40">
-                            <div class="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mb-1">
-                                <i class="fa-solid fa-users text-pink-500"></i>
-                                <span data-i18n="statListeners">通算参加リスナー数</span>
-                            </div>
-                            <div id="stat-listener-count" class="text-2xl sm:text-3xl font-black text-slate-800 dark:text-slate-100">
-                                0 <span class="text-xs text-slate-400 font-normal" data-i18n="unitPersons">名</span>
-                            </div>
+                    <!-- Summary KPI Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-4 rounded-2xl bg-pink-50/70 dark:bg-pink-950/25 border border-pink-200 dark:border-pink-800/40">
+                            <p class="text-xs font-bold text-pink-600 dark:text-pink-400" data-i18n="statListeners">通算参加リスナー数</p>
+                            <p class="text-2xl font-black text-slate-800 dark:text-slate-100 mt-1"><span id="stat-total-listeners">0</span> <span class="text-xs font-bold" data-i18n="unitPersons">名</span></p>
                         </div>
-
-                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500/10 to-orange-500/10 border border-amber-300/40 dark:border-amber-800/40">
-                            <div class="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mb-1">
-                                <i class="fa-solid fa-crown text-amber-500"></i>
-                                <span data-i18n="statTopWork">最推し1位作品</span>
-                            </div>
-                            <div id="stat-top-work" class="text-base sm:text-lg font-black text-slate-800 dark:text-slate-100 truncate pt-1" data-i18n="statUncalculated">
-                                未集計
-                            </div>
+                        <div class="p-4 rounded-2xl bg-purple-50/70 dark:bg-purple-950/25 border border-purple-200 dark:border-purple-800/40">
+                            <p class="text-xs font-bold text-purple-600 dark:text-purple-400" data-i18n="statTopWork">最推し1位作品</p>
+                            <p id="stat-top-work-title" class="text-base sm:text-lg font-black text-slate-800 dark:text-slate-100 mt-1 truncate" data-i18n="statUncalculated">未集計</p>
                         </div>
-
-                        <div class="p-4 rounded-2xl bg-gradient-to-br from-purple-500/10 to-indigo-500/10 border border-purple-300/40 dark:border-purple-800/40">
-                            <div class="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mb-1">
-                                <i class="fa-solid fa-bag-shopping text-purple-500"></i>
-                                <span data-i18n="statGoodsCount">登録商品数</span>
-                            </div>
-                            <div id="stat-goods-count" class="text-2xl sm:text-3xl font-black text-slate-800 dark:text-slate-100">
-                                0 <span class="text-xs text-slate-400 font-normal" data-i18n="unitItems">点</span>
-                            </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/40">
+                            <p class="text-xs font-bold text-amber-600 dark:text-amber-400" data-i18n="statGoodsCount">登録商品数</p>
+                            <p class="text-2xl font-black text-slate-800 dark:text-slate-100 mt-1"><span id="stat-goods-count">0</span> <span class="text-xs font-bold" data-i18n="unitItems">点</span></p>
                         </div>
                     </div>
 
-                    <!-- Top 5 Ranking Section -->
-                    <div class="space-y-3 pt-2">
-                        <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-slate-100 flex items-center gap-2" data-i18n="rankingTitle">
-                            🏆 リスナー人気作品ランキング TOP 5
-                        </h3>
-                        <div id="stat-ranking-container" class="space-y-2">
-                            <div class="p-4 bg-slate-50 dark:bg-slate-900/40 rounded-2xl text-center text-xs text-slate-400" data-i18n="rankingPlaceholder">
+                    <!-- Popular Ranking TOP 5 -->
+                    <div class="space-y-3">
+                        <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-slate-100" data-i18n="rankingTitle">🏆 リスナー人気作品ランキング TOP 5</h3>
+                        <div id="archive-ranking-list" class="space-y-2">
+                            <div class="p-6 text-center text-xs text-slate-400 bg-slate-50 dark:bg-slate-950/50 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800" data-i18n="rankingPlaceholder">
                                 CSVデータを読み込むとここにランキングが表示されます。
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Individual Listener Responses Viewer (Stream-Friendly Pagination) -->
-                <div class="glass-card p-4 sm:p-6 rounded-3xl space-y-4">
-                    <div class="flex flex-wrap justify-between items-center gap-2">
-                        <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                            <i class="fa-solid fa-address-card text-purple-500"></i>
-                            <span>リスナー別個別回答ビューア（配信紹介用）</span>
-                            <span id="individual-responses-count" class="px-2.5 py-0.5 bg-pink-500/15 text-pink-600 dark:text-pink-400 rounded-full text-xs font-black">0 件</span>
-                        </h3>
-                    </div>
-
-                    <!-- Pagination Controls Bar -->
-                    <div id="individual-pagination-bar" class="hidden p-3 bg-slate-100 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                        <button type="button" id="btn-prev-listener" onclick="navigateIndividualResponse(-1)" class="px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-bold disabled:opacity-40 hover:border-pink-500 transition flex items-center gap-1">
-                            <i class="fa-solid fa-chevron-left"></i> <span>前のリスナー</span>
-                        </button>
-
-                        <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-center">
-                            <select id="listener-select-dropdown" onchange="selectIndividualResponse(parseInt(this.value, 10))" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-bold max-w-[200px] sm:max-w-xs focus:outline-none focus:border-pink-500"></select>
-                            <span id="listener-page-indicator" class="text-xs font-black text-pink-500 whitespace-nowrap">1 / 1 名</span>
+                    <!-- Individual Listener Responses Viewer -->
+                    <div id="archive-individual-viewer" class="hidden space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                                <i class="fa-solid fa-users text-purple-500"></i> <span>リスナー別 個別回答リスト</span>
+                            </h3>
+                            <div class="flex items-center gap-2 text-xs">
+                                <button onclick="navigateIndividualResponse(-1)" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-pink-500 hover:text-white rounded-lg font-bold transition"><i class="fa-solid fa-chevron-left"></i></button>
+                                <select id="individual-listener-select" onchange="selectIndividualResponse(this.value)" class="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 font-bold"></select>
+                                <button onclick="navigateIndividualResponse(1)" class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-pink-500 hover:text-white rounded-lg font-bold transition"><i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
                         </div>
-
-                        <button type="button" id="btn-next-listener" onclick="navigateIndividualResponse(1)" class="px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-bold disabled:opacity-40 hover:border-pink-500 transition flex items-center gap-1">
-                            <span>次のリスナー</span> <i class="fa-solid fa-chevron-right"></i>
-                        </button>
-                    </div>
-
-                    <!-- Individual Cards Container -->
-                    <div id="individual-responses-container">
-                        <div class="p-6 bg-slate-50 dark:bg-slate-900/40 rounded-2xl text-center text-xs sm:text-sm text-slate-400">
-                            CSVデータを読み込むと、各リスナーの選出リストが大きく見やすいカード形式で表示されます。
-                        </div>
+                        <div id="individual-response-card" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs whitespace-pre-wrap leading-relaxed"></div>
                     </div>
                 </div>
-
             </div>
 
             <!-- SECTION 4: MY PAGE (Secure Local Storage) -->
@@ -1163,58 +1108,58 @@
                 guideStep4Title: "4. Paste & Send", guideStep4Desc: "Paste into the opened Google Form and submit!"
             },
             "zh-CN": {
-                navAnime: "动画", navAnimeMovie: "剧场版动画", navMovie: "电影", navManga: "漫画",
-                navGoods: "好物推荐", navArchive: "数据统计", navMypage: "我的主页", navGuide: "使用指南・主播",
-                mobAnime: "动画", mobAnimeMovie: "剧场版", mobMovie: "电影", mobManga: "漫画", mobGoods: "好物", mobArchive: "统计", mobMypage: "我的", mobGuide: "❓ 指南・主播",
+                navAnime: "动画", navAnimeMovie: "动画电影", navMovie: "电影", navManga: "漫画",
+                navGoods: "推荐好物", navArchive: "数据统计", navMypage: "我的主页", navGuide: "使用指南・主播",
+                mobAnime: "动画", mobAnimeMovie: "动画电影", mobMovie: "电影", mobManga: "漫画", mobGoods: "好物", mobArchive: "统计", mobMypage: "我的", mobGuide: "❓ 指南・主播",
                 blurOff: "模糊 OFF", blurOn: "模糊 ON", btnSaveImage: "保存图片",
-                sidebarInfoTitle: "档案信息设置", labelCreator: "主播 / 观众昵称", labelSubtitle: "档案副标题",
-                streamBoxTitle: "直播防剧透・模糊保护", streamWelcomeBadge: "欢迎直播使用！", streamBoxDesc: "直播时可一键模糊剧透或敏感封面；未看过的类型可点击卡片右上角开关设为 OFF（跳过）。", globalBlurLabel: "全图模糊",
-                resetBoxTitle: "操作・批量设置", btnSample: "加载示例", btnReset: "重置当前标签页", defaultSubtitleText: "未设置标题",
-                footerGenerator: "#推活脑内档案 官方生成器", footerTerms: "使用条款・直播规范", bottomBannerHint: "填写完成后发送至主播的 Google 表单参与互动吧！（设为 OFF 的项目会自动排除）", bottomBannerBtn: "提交回答至企划",
-                goodsHeaderTitle: "好物推荐档案", goodsHeaderDesc: "将零食、甜点、美食、季节好物等爱用品制作成专属推荐卡片！", btnAddGoods: "添加商品",
-                archiveHeaderTitle: "主播专用数据统计面板", archiveHeaderDesc: "导入 Google 表格公开 CSV 链接或本地 CSV 文件即可自动统计！", btnLoadSampleStats: "显示示例统计",
-                csvUrlLabel: "Google 表格公开 CSV 链接", btnLoadCsv: "读取 CSV", localFileLabel: "本地文件:", btnResetStats: "重置统计",
-                statListeners: "累计参与观众数", unitPersons: "人", statTopWork: "人气第1名作品", statUncalculated: "未统计", statGoodsCount: "已登记商品数", unitItems: "件",
-                rankingTitle: "🏆 观众人气作品排行榜 TOP 5", rankingPlaceholder: "导入 CSV 数据后将在此处显示排行榜。",
-                mypageNoticeTitle: "【完全免费・非营利・隐私安全宣言】", mypageNoticeDesc: "本工具为个人开发的完全免费网页应用，无付费项目、无广告、无需注册，绝不收集或向外部发送个人数据。所有档案仅安全保存在您的本地浏览器中。",
-                mypageDataTitle: "浏览器本地保存数据", btnManualSave: "手动保存当前档案至浏览器", btnJsonExport: "导出 JSON", labelJsonImport: "导入已保存的 JSON 文件:",
-                submitModalTitle: "发送回答至 Google 表单", labelFormUrl: "主播的 Google 表单链接（请粘贴主播分享的链接）", formAnonDesc: "勾选“匿名提交”后，昵称将自动替换为“匿名希望”。（设为 OFF 的分类会自动排除）", labelPreview: "自动复制的回答文本预览", btnCancel: "取消", btnCopyAndOpen: "【1】复制并打开表单",
-                candidateModalTitle: "选择封面图片（候选列表）", labelTitleInput: "作品・商品名称（输入即可实时搜索并显示候选）", btnCandidates: "候选列表", labelCoverUrl: "封面图片 (URL)", imgPreviewText: "图片预览", labelComment: "推荐理由", btnSave: "保存",
-                goodsModalHeader: "添加・编辑推荐商品", labelCategory: "分类设置", catCustom: "✏️ 自定义输入", labelGoodsTitle: "商品名称（支持实时搜索与候选匹配）", btnAutoSearch: "自动搜图", labelGoodsImg: "商品图片 URL", labelGoodsNote: "价格区间 / 购买渠道备注", labelGoodsComment: "推荐亮点",
-                guideModalTitle: "使用说明＆主播配置指南", termsModalTitle: "使用条款・直播使用规范", terms1Title: "①【欢迎直播使用】", terms1Desc: "本工具专为 VTuber 及主播打造，非常欢迎在 YouTube、Twitch、B站等直播或视频制作中自由使用！",
-                terms2Title: "②【完全免费・本地保存】", terms2Desc: "本工具为完全非营利的免费工具，所有输入数据仅保存在您的浏览器本地，不会上传至外部服务器。",
-                guideHeading1: "Google 表单回答・参与企划的简单 4 步",
-                guideStep1Title: "创建档案（未看类型可设为 OFF）", guideStep1Desc: "点击卡片登记喜欢的作品或商品；未看过的类型可点击卡片右上角开关设为 OFF（跳过）。",
-                guideStep2Title: "点击“提交回答至企划”", guideStep2Desc: "点击页面底部的提交按钮，系统会自动将所有 ON 状态的项目整理为清晰文本。",
-                guideStep3Title: "【1】复制并打开表单", guideStep3Desc: "粘贴主播的表单链接并点击按钮，回答文本将自动复制并打开 Google 表单。",
-                guideStep4Title: "【2】在表单中粘贴并提交！", guideStep4Desc: "在打开的表单输入框中按 Ctrl + V（手机长按→粘贴）并点击提交即完成！"
+                sidebarInfoTitle: "诊断卡信息设置", labelCreator: "主播 / 粉丝昵称", labelSubtitle: "诊断卡副标题",
+                streamBoxTitle: "直播防剧透・模糊保护", streamWelcomeBadge: "欢迎直播使用！", streamBoxDesc: "直播期间可一键模糊剧透或敏感封面。没看过的类型可点击卡片右上角开关设为 OFF（跳过）。", globalBlurLabel: "全图模糊",
+                resetBoxTitle: "操作・批量设置", btnSample: "加载示例", btnReset: "重置当前标签", defaultSubtitleText: "未设置标题",
+                footerGenerator: "#推活脑内诊断卡 官方生成器", footerTerms: "使用条款・直播指南", bottomBannerHint: "完成后发送至主播的 Google 表单参与直播企划吧！（设为 OFF 的项目会自动排除）", bottomBannerBtn: "提交回答参与企划",
+                goodsHeaderTitle: "推荐好物诊断卡", goodsHeaderDesc: "将零食、甜点、美食、季节好物等爱用品制作成目录并分享！", btnAddGoods: "添加商品",
+                archiveHeaderTitle: "主播专用统计面板", archiveHeaderDesc: "通过 Google 表格公开 CSV 链接或本地 CSV 文件自动统计！", btnLoadSampleStats: "显示示例统计",
+                csvUrlLabel: "Google 表格公开 CSV URL", btnLoadCsv: "读取 CSV", localFileLabel: "本地文件:", btnResetStats: "重置统计",
+                statListeners: "累计参与粉丝数", unitPersons: "人", statTopWork: "人气第一名作品", statUncalculated: "未统计", statGoodsCount: "已登记商品数", unitItems: "件",
+                rankingTitle: "🏆 粉丝人气作品排行榜 TOP 5", rankingPlaceholder: "加载 CSV 数据后将在此显示排行榜。",
+                mypageNoticeTitle: "【完全免费・非营利・安心声明】", mypageNoticeDesc: "本应用为个人开发的完全免费网页工具，无任何付费、广告、注册或个人信息收集行为。创建的诊断卡仅安全保存在您的本地浏览器中。",
+                mypageDataTitle: "浏览器保存数据", btnManualSave: "手动保存当前诊断卡至浏览器", btnJsonExport: "导出 JSON", labelJsonImport: "导入已保存的 JSON 文件:",
+                submitModalTitle: "发送回答至 Google 表单", labelFormUrl: "主播的 Google 表单 URL（请粘贴主播分享的链接）", formAnonDesc: "勾选“匿名希望”后，昵称栏将替换为“匿名希望”。（设为 OFF 的分类会自动排除）", labelPreview: "自动复制的回答数据预览", btnCancel: "取消", btnCopyAndOpen: "【1】复制并打开表单",
+                candidateModalTitle: "选择图片（候选列表）", labelTitleInput: "作品・商品标题（输入1个字即可实时搜索候选）", btnCandidates: "候选列表", labelCoverUrl: "封面图片 (URL)", imgPreviewText: "图片预览", labelComment: "推荐评语", btnSave: "保存",
+                goodsModalHeader: "添加・编辑推荐商品", labelCategory: "分类设置", catCustom: "✏️ 自定义输入", labelGoodsTitle: "商品名称（输入即可实时搜索）", btnAutoSearch: "自动搜图", labelGoodsImg: "商品图片 URL", labelGoodsNote: "价格区间 / 购买渠道备注", labelGoodsComment: "推荐亮点",
+                guideModalTitle: "使用指南＆主播设置手册", termsModalTitle: "使用条款・直播使用指南", terms1Title: "①【欢迎直播使用】", terms1Desc: "本工具专为 VTuber 与主播打造，非常欢迎在 YouTube、Twitch 等平台直播或制作视频时使用！",
+                terms2Title: "②【完全免费・本地保存】", terms2Desc: "本工具为完全非营利的免费工具，所有输入数据仅保存在您的浏览器本地，绝不上传至外部服务器。",
+                guideHeading1: "Google 表单回答・参与企划简单 4 步",
+                guideStep1Title: "制作诊断卡（不看的类型设为 OFF）", guideStep1Desc: "点击卡片登记喜欢的作品或商品。没看过的类型可点击卡片右上角开关设为 OFF（跳过）。",
+                guideStep2Title: "点击“提交回答参与企划”", guideStep2Desc: "点击页面下方的提交按钮，系统会自动将开启（ON）的项目整理成清晰文本。",
+                guideStep3Title: "【1】复制并打开表单", guideStep3Desc: "填入主播的表单链接并点击按钮，回答文本会自动复制并打开 Google 表单。",
+                guideStep4Title: "【2】粘贴至表单并提交！", guideStep4Desc: "在打开的表单回答栏中按「Ctrl + V（手机长按→粘贴）」并点击提交即大功告成！"
             },
             "zh-TW": {
-                navAnime: "動畫", navAnimeMovie: "劇場版動畫", navMovie: "電影", navManga: "漫畫",
-                navGoods: "推薦好物", navArchive: "數據統計", navMypage: "我的主頁", navGuide: "使用說明・實況主",
-                mobAnime: "動畫", mobAnimeMovie: "劇場版", mobMovie: "電影", mobManga: "漫畫", mobGoods: "好物", mobArchive: "統計", mobMypage: "我的", mobGuide: "❓ 說明・實況主",
+                navAnime: "動畫", navAnimeMovie: "動畫電影", navMovie: "電影", navManga: "漫畫",
+                navGoods: "推薦好物", navArchive: "數據統計", navMypage: "我的主頁", navGuide: "使用指南・實況主",
+                mobAnime: "動畫", mobAnimeMovie: "動畫電影", mobMovie: "電影", mobManga: "漫畫", mobGoods: "好物", mobArchive: "統計", mobMypage: "我的", mobGuide: "❓ 指南・實況主",
                 blurOff: "模糊 OFF", blurOn: "模糊 ON", btnSaveImage: "儲存圖片",
-                sidebarInfoTitle: "檔案資訊設定", labelCreator: "實況主 / 觀眾暱稱", labelSubtitle: "檔案副標題",
-                streamBoxTitle: "實況防劇透・模糊保護", streamWelcomeBadge: "歡迎實況使用！", streamBoxDesc: "實況時可一鍵模糊劇透或敏感圖片；沒看過的類型可點擊卡片右上角開關設為 OFF（跳過）。", globalBlurLabel: "全圖模糊",
+                sidebarInfoTitle: "診斷卡資訊設定", labelCreator: "實況主 / 粉絲暱稱", labelSubtitle: "診斷卡副標題",
+                streamBoxTitle: "實況防劇透・模糊保護", streamWelcomeBadge: "歡迎實況使用！", streamBoxDesc: "實況期間可一鍵模糊劇透或敏感封面。沒看過的類型可點擊卡片右上角開關設為 OFF（跳過）。", globalBlurLabel: "全圖模糊",
                 resetBoxTitle: "操作・批次設定", btnSample: "載入範例", btnReset: "重設目前分頁", defaultSubtitleText: "未設定標題",
-                footerGenerator: "#推活腦內檔案 官方生成器", footerTerms: "使用條款・實況規範", bottomBannerHint: "填寫完成後傳送至實況主的 Google 表單參與企劃吧！（設為 OFF 的項目會自動排除）", bottomBannerBtn: "傳送回答至企劃",
-                goodsHeaderTitle: "推薦好物檔案", goodsHeaderDesc: "將零食、甜點、美食、季節好物等愛用品製作成專屬推薦卡片！", btnAddGoods: "新增商品",
-                archiveHeaderTitle: "實況主專用數據統計儀表板", archiveHeaderDesc: "匯入 Google 試算表公開 CSV 網址或本機 CSV 檔案即可自動統計！", btnLoadSampleStats: "顯示範例統計",
-                csvUrlLabel: "Google 試算表公開 CSV 網址", btnLoadCsv: "讀取 CSV", localFileLabel: "本機檔案:", btnResetStats: "重設統計",
-                statListeners: "累計參與觀眾數", unitPersons: "人", statTopWork: "人氣第1名作品", statUncalculated: "尚未統計", statGoodsCount: "已登記商品數", unitItems: "件",
-                rankingTitle: "🏆 觀眾人氣作品排行榜 TOP 5", rankingPlaceholder: "匯入 CSV 資料後將在此顯示排行榜。",
-                mypageNoticeTitle: "【完全免費・非營利・隱私安全宣言】", mypageNoticeDesc: "本工具為個人開發的完全免費網頁工具，無付費項目、無廣告、無需註冊，絕不收集或向外部傳送個人資料。所有檔案僅安全儲存在您的瀏覽器本機中。",
-                mypageDataTitle: "瀏覽器本機儲存資料", btnManualSave: "手動儲存目前檔案至瀏覽器", btnJsonExport: "匯出 JSON", labelJsonImport: "匯入已儲存的 JSON 檔案:",
-                submitModalTitle: "傳送回答至 Google 表單", labelFormUrl: "實況主的 Google 表單網址（請貼上實況主分享的連結）", formAnonDesc: "勾選「匿名傳送」後，暱稱將自動替換為「匿名希望」。（設為 OFF 的分類會自動排除）", labelPreview: "自動複製的回答文字預覽", btnCancel: "取消", btnCopyAndOpen: "【1】複製並開啟表單",
-                candidateModalTitle: "選擇封面圖片（候選清單）", labelTitleInput: "作品・商品名稱（輸入即可即時搜尋並顯示候選）", btnCandidates: "候選清單", labelCoverUrl: "封面圖片 (URL)", imgPreviewText: "圖片預覽", labelComment: "推薦理由", btnSave: "儲存",
-                goodsModalHeader: "新增・編輯推薦商品", labelCategory: "分類設定", catCustom: "✏️ 自訂輸入", labelGoodsTitle: "商品名稱（支援即時搜尋與候選配對）", btnAutoSearch: "自動搜尋圖片", labelGoodsImg: "商品圖片 URL", labelGoodsNote: "價格區間 / 購買通路備註", labelGoodsComment: "推薦亮點",
-                guideModalTitle: "使用說明＆實況主設定指南", termsModalTitle: "使用條款・實況使用規範", terms1Title: "①【歡迎實況使用】", terms1Desc: "本工具專為 VTuber 及實況主打造，非常歡迎在 YouTube、Twitch 等直播或影片製作中自由使用！",
-                terms2Title: "②【完全免費・本機儲存】", terms2Desc: "本工具為完全非營利的免費工具，所有輸入資料僅儲存在您的瀏覽器本機，不會上傳至外部伺服器。",
-                guideHeading1: "Google 表單回答・參與企劃的簡單 4 步驟",
-                guideStep1Title: "建立檔案（沒看過的類型可設為 OFF）", guideStep1Desc: "點擊卡片登記喜歡的作品或商品；沒看過的類型可點擊卡片右上角開關設為 OFF（跳過）。",
-                guideStep2Title: "點擊「傳送回答至企劃」", guideStep2Desc: "點擊頁面底部的傳送按鈕，系統會自動將所有 ON 狀態的項目整理為清晰文字。",
-                guideStep3Title: "【1】複製並開啟表單", guideStep3Desc: "貼上實況主的表單網址並點擊按鈕，回答文字將自動複製並開啟 Google 表單。",
-                guideStep4Title: "【2】在表單中貼上並送出！", guideStep4Desc: "在開啟的表單輸入欄中按 Ctrl + V（手機長按→貼上）並點擊送出即完成！"
+                footerGenerator: "#推活腦內診斷卡 官方生成器", footerTerms: "使用條款・實況指南", bottomBannerHint: "完成後發送至實況主的 Google 表單參與實況企劃吧！（設為 OFF 的項目會自動排除）", bottomBannerBtn: "提交回答參與企劃",
+                goodsHeaderTitle: "推薦好物診斷卡", goodsHeaderDesc: "將零食、甜點、美食、季節好物等愛用品製作成目錄並分享！", btnAddGoods: "新增商品",
+                archiveHeaderTitle: "實況主專用統計面板", archiveHeaderDesc: "透過 Google 試算表公開 CSV 連結或本機 CSV 檔案自動統計！", btnLoadSampleStats: "顯示範例統計",
+                csvUrlLabel: "Google 試算表公開 CSV URL", btnLoadCsv: "讀取 CSV", localFileLabel: "本機檔案:", btnResetStats: "重設統計",
+                statListeners: "累計參與粉絲數", unitPersons: "人", statTopWork: "人氣第一名作品", statUncalculated: "未統計", statGoodsCount: "已登記商品數", unitItems: "件",
+                rankingTitle: "🏆 粉絲人氣作品排行榜 TOP 5", rankingPlaceholder: "載入 CSV 數據後將在此顯示排行榜。",
+                mypageNoticeTitle: "【完全免費・非營利・安心聲明】", mypageNoticeDesc: "本應用為個人開發的完全免費網頁工具，無任何付費、廣告、註冊或個人資料收集行為。建立的診斷卡僅安全儲存在您的本機瀏覽器中。",
+                mypageDataTitle: "瀏覽器儲存數據", btnManualSave: "手動儲存目前診斷卡至瀏覽器", btnJsonExport: "匯出 JSON", labelJsonImport: "匯入已儲存的 JSON 檔案:",
+                submitModalTitle: "發送回答至 Google 表單", labelFormUrl: "實況主的 Google 表單 URL（請貼上實況主分享的連結）", formAnonDesc: "勾選「匿名希望」後，暱稱欄將替換為「匿名希望」。（設為 OFF 的分類會自動排除）", labelPreview: "自動複製的回答數據預覽", btnCancel: "取消", btnCopyAndOpen: "【1】複製並開啟表單",
+                candidateModalTitle: "選擇圖片（候選列表）", labelTitleInput: "作品・商品標題（輸入1個字即可即時搜尋候選）", btnCandidates: "候選列表", labelCoverUrl: "封面圖片 (URL)", imgPreviewText: "圖片預覽", labelComment: "推薦評語", btnSave: "儲存",
+                goodsModalHeader: "新增・編輯推薦商品", labelCategory: "分類設定", catCustom: "✏️ 自訂輸入", labelGoodsTitle: "商品名稱（輸入即可即時搜尋）", btnAutoSearch: "自動搜圖", labelGoodsImg: "商品圖片 URL", labelGoodsNote: "價格區間 / 購買通路備註", labelGoodsComment: "推薦亮點",
+                guideModalTitle: "使用指南＆實況主設定手冊", termsModalTitle: "使用條款・實況使用指南", terms1Title: "①【歡迎實況使用】", terms1Desc: "本工具專為 VTuber 與實況主打造，非常歡迎在 YouTube、Twitch 等平台實況或製作影片時使用！",
+                terms2Title: "②【完全免費・本機儲存】", terms2Desc: "本工具為完全非營利的免費工具，所有輸入數據僅儲存在您的瀏覽器本機，絕不上傳至外部伺服器。",
+                guideHeading1: "Google 表單回答・參與企劃簡單 4 步",
+                guideStep1Title: "製作診斷卡（不看的類型設為 OFF）", guideStep1Desc: "點擊卡片登記喜歡的作品或商品。沒看過的類型可點擊卡片右上角開關設為 OFF（跳過）。",
+                guideStep2Title: "點擊「提交回答參與企劃」", guideStep2Desc: "點擊頁面下方的提交按鈕，系統會自動將開啟（ON）的項目整理成清晰文字。",
+                guideStep3Title: "【1】複製並開啟表單", guideStep3Desc: "填入實況主的表單連結並點擊按鈕，回答文字會自動複製並開啟 Google 表單。",
+                guideStep4Title: "【2】貼上至表單並提交！", guideStep4Desc: "在開啟的表單回答欄中按「Ctrl + V（手機長按→貼上）」並點擊提交即大功告成！"
             },
             ko: {
                 navAnime: "애니", navAnimeMovie: "극장판 애니", navMovie: "영화", navManga: "만화",
@@ -1331,8 +1276,8 @@
             anime: {
                 ja: ["最推し", "長寿アニメ", "青春", "恋愛", "異世界", "鬱", "スポーツ", "感動", "アクション", "ロボット・SF", "グルメ・料理", "ホラー", "ミステリー", "癒し系", "ギャグ", "百合・BL", "歴史・時代劇", "大人向け（18禁）"],
                 en: ["Top Favorite", "Long-Running", "Youth", "Romance", "Isekai", "Dark/Depressing", "Sports", "Emotional", "Action", "Mecha/Sci-Fi", "Gourmet/Cooking", "Horror", "Mystery", "Relaxing/Healing", "Comedy", "Yuri/BL", "Historical", "Mature (18+)"],
-                "zh-CN": ["最推神作", "长寿动画", "青春", "恋爱", "异世界", "致郁", "运动", "感动", "动作", "机战・科幻", "美食・料理", "恐怖", "推理悬疑", "治愈系", "搞笑", "百合・BL", "历史・时代剧", "成人向（18禁）"],
-                "zh-TW": ["摯愛神作", "長壽動畫", "青春", "戀愛", "異世界", "致鬱", "運動", "感動", "動作", "機戰・科幻", "美食・料理", "恐怖", "推理懸疑", "治癒系", "搞笑", "百合・BL", "歷史・時代劇", "成人向（18禁）"],
+                "zh-CN": ["最推", "长寿动画", "青春", "恋爱", "异世界", "致郁", "运动", "感动", "动作", "机战・科幻", "美食・料理", "恐怖", "悬疑推理", "治愈系", "搞笑", "百合・BL", "历史・时代剧", "成人向（18禁）"],
+                "zh-TW": ["最推", "長壽動畫", "青春", "戀愛", "異世界", "致鬱", "運動", "感動", "動作", "機戰・科幻", "美食・料理", "恐怖", "懸疑推理", "治癒系", "搞笑", "百合・BL", "歷史・時代劇", "成人向（18禁）"],
                 ko: ["최애작", "장수 애니", "청춘", "연애/로맨스", "이세계", "우울/피폐", "스포츠", "감동", "액션", "로봇/SF", "요리/음식", "공포/호러", "미스터리", "힐링", "개그", "백합/BL", "역사/시대극", "성인용 (18금)"],
                 th: ["เรื่องโปรดที่สุด", "เรื่องยาว", "วัยรุ่น", "โรแมนติก", "ต่างโลก", "ดาร์ก/ดึงดราม่า", "กีฬา", "ซาบซึ้งกินใจ", "แอ็กชัน", "หุ่นยนต์/ไซไฟ", "ทำอาหาร", "สยองขวัญ", "ปริศนา", "ผ่อนคลาย/ฮีลใจ", "ตลก", "ยูริ/BL", "ประวัติศาสตร์", "สำหรับผู้ใหญ่ (18+)"],
                 fr: ["Coup de Cœur", "Longue Série", "Jeunesse", "Romance", "Isekai", "Sombre/Émotionnel", "Sport", "Émouvant", "Action", "Mecha/SF", "Cuisine", "Horreur", "Mystère", "Relaxant", "Comédie", "Yuri/BL", "Historique", "Pour Adultes (18+)"],
@@ -1341,8 +1286,8 @@
             animemovie: {
                 ja: ["最推し", "長寿アニメ", "青春", "恋愛", "異世界", "鬱", "スポーツ", "感動", "アクション", "ロボット・SF", "グルメ・料理", "ホラー", "ミステリー", "癒し系", "ギャグ", "百合・BL", "歴史・時代劇", "ミュージカル・音楽"],
                 en: ["Top Favorite", "Long-Running", "Youth", "Romance", "Isekai", "Dark/Depressing", "Sports", "Emotional", "Action", "Mecha/Sci-Fi", "Gourmet/Cooking", "Horror", "Mystery", "Relaxing/Healing", "Comedy", "Yuri/BL", "Historical", "Musical / Music"],
-                "zh-CN": ["最推神作", "长寿系列", "青春", "恋爱", "异世界", "致郁", "运动", "感动", "动作", "机战・科幻", "美食・料理", "恐怖", "推理悬疑", "治愈系", "搞笑", "百合・BL", "历史・时代剧", "歌舞・音乐"],
-                "zh-TW": ["摯愛神作", "長壽系列", "青春", "戀愛", "異世界", "致鬱", "運動", "感動", "動作", "機戰・科幻", "美食・料理", "恐怖", "推理懸疑", "治癒系", "搞笑", "百合・BL", "歷史・時代劇", "歌舞・音樂"],
+                "zh-CN": ["最推", "长寿动画", "青春", "恋爱", "异世界", "致郁", "运动", "感动", "动作", "机战・科幻", "美食・料理", "恐怖", "悬疑推理", "治愈系", "搞笑", "百合・BL", "历史・时代剧", "音乐剧・音乐"],
+                "zh-TW": ["最推", "長壽動畫", "青春", "戀愛", "異世界", "致鬱", "運動", "感動", "動作", "機戰・科幻", "美食・料理", "恐怖", "懸疑推理", "治癒系", "搞笑", "百合・BL", "歷史・時代劇", "音樂劇・音樂"],
                 ko: ["최애작", "장수 애니", "청춘", "연애/로맨스", "이세계", "우울/피폐", "스포츠", "감동", "액션", "로봇/SF", "요리/음식", "공포/호러", "미스터리", "힐링", "개그", "백합/BL", "역사/시대극", "뮤지컬/음악"],
                 th: ["เรื่องโปรดที่สุด", "เรื่องยาว", "วัยรุ่น", "โรแมนติก", "ต่างโลก", "ดาร์ก/ดึงดราม่า", "กีฬา", "ซาบซึ้งกินใจ", "แอ็กชัน", "หุ่นยนต์/ไซไฟ", "ทำอาหาร", "สยองขวัญ", "ปริศนา", "ผ่อนคลาย/ฮีลใจ", "ตลก", "ยูริ/BL", "ประวัติศาสตร์", "มิวสิเคิล/ดนตรี"],
                 fr: ["Coup de Cœur", "Longue Série", "Jeunesse", "Romance", "Isekai", "Sombre/Émotionnel", "Sport", "Émouvant", "Action", "Mecha/SF", "Cuisine", "Horreur", "Mystère", "Relaxant", "Comédie", "Yuri/BL", "Historique", "Comédie Musicale / Musique"],
@@ -1351,8 +1296,8 @@
             movie: {
                 ja: ["最推し", "長寿アニメ", "青春", "恋愛", "異世界", "鬱", "スポーツ", "感動", "アクション", "ロボット・SF", "グルメ・料理", "ホラー", "ミステリー", "癒し系", "ギャグ", "百合・BL", "歴史・時代劇", "ミュージカル・音楽"],
                 en: ["Top Favorite", "Long-Running", "Youth", "Romance", "Isekai", "Dark/Depressing", "Sports", "Emotional", "Action", "Mecha/Sci-Fi", "Gourmet/Cooking", "Horror", "Mystery", "Relaxing/Healing", "Comedy", "Yuri/BL", "Historical", "Musical / Music"],
-                "zh-CN": ["最推神作", "长寿系列", "青春", "恋爱", "奇幻异界", "致郁", "运动", "感动", "动作", "机甲・科幻", "美食・料理", "恐怖", "推理悬疑", "治愈系", "喜剧", "百合・BL", "历史・古装", "歌舞・音乐"],
-                "zh-TW": ["摯愛神作", "長壽系列", "青春", "戀愛", "奇幻異界", "致鬱", "運動", "感動", "動作", "機甲・科幻", "美食・料理", "恐怖", "推理懸疑", "治癒系", "喜劇", "百合・BL", "歷史・古裝", "歌舞・音樂"],
+                "zh-CN": ["最推", "经典系列", "青春", "恋爱", "奇幻・异世界", "致郁", "运动", "感动", "动作", "机战・科幻", "美食・料理", "恐怖", "悬疑推理", "治愈系", "搞笑", "百合・BL", "历史・时代剧", "音乐剧・音乐"],
+                "zh-TW": ["最推", "經典系列", "青春", "戀愛", "奇幻・異世界", "致鬱", "運動", "感動", "動作", "機戰・科幻", "美食・料理", "恐怖", "懸疑推理", "治癒系", "搞笑", "百合・BL", "歷史・時代劇", "音樂劇・音樂"],
                 ko: ["최애작", "장수 애니", "청춘", "연애/로맨스", "이세계", "우울/피폐", "스포츠", "감동", "액션", "로봇/SF", "요리/음식", "공포/호러", "미스터리", "힐링", "개그", "백합/BL", "역사/시대극", "뮤지컬/음악"],
                 th: ["เรื่องโปรดที่สุด", "เรื่องยาว", "วัยรุ่น", "โรแมนติก", "ต่างโลก", "ดาร์ก/ดึงดราม่า", "กีฬา", "ซาบซึ้งกินใจ", "แอ็กชัน", "หุ่นยนต์/ไซไฟ", "ทำอาหาร", "สยองขวัญ", "ปริศนา", "ผ่อนคลาย/ฮีลใจ", "ตลก", "ยูริ/BL", "ประวัติศาสตร์", "มิวสิเคิล/ดนตรี"],
                 fr: ["Coup de Cœur", "Longue Série", "Jeunesse", "Romance", "Isekai", "Sombre/Émotionnel", "Sport", "Émouvant", "Action", "Mecha/SF", "Cuisine", "Horreur", "Mystère", "Relaxant", "Comédie", "Yuri/BL", "Historique", "Comédie Musicale / Musique"],
@@ -1361,8 +1306,8 @@
             manga: {
                 ja: ["最推し", "長寿アニメ", "青春", "恋愛", "異世界", "鬱", "スポーツ", "感動", "アクション", "ロボット・SF", "グルメ・料理", "ホラー", "ミステリー", "癒し系", "ギャグ", "百合・BL", "歴史・時代劇", "大人向け（18禁）"],
                 en: ["Top Favorite", "Long-Running", "Youth", "Romance", "Isekai", "Dark/Depressing", "Sports", "Emotional", "Action", "Mecha/Sci-Fi", "Gourmet/Cooking", "Horror", "Mystery", "Relaxing/Healing", "Comedy", "Yuri/BL", "Historical", "Mature (18+)"],
-                "zh-CN": ["最推神作", "长篇连载", "青春", "恋爱", "异世界", "致郁", "运动", "感动", "动作", "机战・科幻", "美食・料理", "恐怖", "推理悬疑", "治愈系", "搞笑", "百合・BL", "历史・时代剧", "成人向（18禁）"],
-                "zh-TW": ["摯愛神作", "長篇連載", "青春", "戀愛", "異世界", "致鬱", "運動", "感動", "動作", "機戰・科幻", "美食・料理", "恐怖", "推理懸疑", "治癒系", "搞笑", "百合・BL", "歷史・時代劇", "成人向（18禁）"],
+                "zh-CN": ["最推", "长篇连载", "青春", "恋爱", "异世界", "致郁", "运动", "感动", "动作", "机战・科幻", "美食・料理", "恐怖", "悬疑推理", "治愈系", "搞笑", "百合・BL", "历史・时代剧", "成人向（18禁）"],
+                "zh-TW": ["最推", "長篇連載", "青春", "戀愛", "異世界", "致鬱", "運動", "感動", "動作", "機戰・科幻", "美食・料理", "恐怖", "懸疑推理", "治癒系", "搞笑", "百合・BL", "歷史・時代劇", "成人向（18禁）"],
                 ko: ["최애작", "장수 애니", "청춘", "연애/로맨스", "이세계", "우울/피폐", "스포츠", "감동", "액션", "로봇/SF", "요리/음식", "공포/호러", "미스터리", "힐링", "개그", "백합/BL", "역사/시대극", "성인용 (18금)"],
                 th: ["เรื่องโปรดที่สุด", "เรื่องยาว", "วัยรุ่น", "โรแมนติก", "ต่างโลก", "ดาร์ก/ดึงดราม่า", "กีฬา", "ซาบซึ้งกินใจ", "แอ็กชัน", "หุ่นยนต์/ไซไฟ", "ทำอาหาร", "สยองขวัญ", "ปริศนา", "ผ่อนคลาย/ฮีลใจ", "ตลก", "ยูริ/BL", "ประวัติศาสตร์", "สำหรับผู้ใหญ่ (18+)"],
                 fr: ["Coup de Cœur", "Longue Série", "Jeunesse", "Romance", "Isekai", "Sombre/Émotionnel", "Sport", "Émouvant", "Action", "Mecha/SF", "Cuisine", "Horreur", "Mystère", "Relaxant", "Comédie", "Yuri/BL", "Historique", "Pour Adultes (18+)"],
@@ -1387,6 +1332,8 @@
 
         // Shared Goods Viewer State
         let sharedGoodsViewerData = null;
+        let isSharedGoodsTranslated = false;
+        let isTranslatingSharedGoods = false;
 
         // State for Paginated Archive Individual Responses
         let parsedIndividualResponses = [];
@@ -1412,7 +1359,6 @@
             renderGoodsGrid();
             updateHeaderBanner();
             updateArchiveGoodsCount();
-            renderIndividualResponsePagination();
             applyLanguageTranslations();
             checkUrlForSharedGoodsCatalog();
         };
@@ -1531,7 +1477,6 @@
                 document.getElementById('section-goods-view').classList.remove('hidden');
             } else if (tabKey === 'archive') {
                 document.getElementById('section-archive-view').classList.remove('hidden');
-                updateArchiveGoodsCount();
             } else if (tabKey === 'mypage') {
                 document.getElementById('section-mypage-view').classList.remove('hidden');
                 renderSavedKartesList();
@@ -1555,7 +1500,6 @@
             else if (currentTab === 'manga') mediaTag.textContent = 'MANGA';
         }
 
-        // Toggle Individual Category ON/OFF directly from card
         function toggleSlotEnabled(event, slotIndex) {
             event.stopPropagation();
             if (!appData.tabGrids[currentTab]) return;
@@ -1630,7 +1574,6 @@
             });
         }
 
-        // Clean AniList GraphQL API for Anime, Anime Movie, and Manga
         async function fetchAniListResults(query, mediaType) {
             const anilistType = (mediaType === 'manga') ? 'MANGA' : 'ANIME';
             const formatFilter = (mediaType === 'animemovie') ? ', format: MOVIE' : '';
@@ -1899,7 +1842,6 @@
             renderGoodsCandidatesModal();
         }
 
-        // Fetch real products from Rakuten Ichiba API (with OpenFoodFacts / fallback support)
         async function fetchRakutenIchibaProducts(keyword) {
             const encodedKw = encodeURIComponent(keyword.trim());
             const rakutenApiUrl = `https://app.rakuten.co.jp/services/api/IchibaItem/Search/20220601?format=json&keyword=${encodedKw}&hits=6&imageFlag=1&applicationId=${RAKUTEN_APP_ID}`;
@@ -1932,7 +1874,6 @@
                 console.warn('Rakuten API request failed, using fallback search:', e);
             }
 
-            // Fallback: OpenFoodFacts / Product Search API + Direct Rakuten Search Link
             try {
                 const offUrl = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodedKw}&search_simple=1&action=process&json=1&page_size=5`;
                 const offRes = await fetch(offUrl);
@@ -2061,7 +2002,6 @@
             }
         }
 
-        // Quick URL Paste Parser for Amazon / Rakuten / General Shop URLs
         async function handleQuickShopUrlPaste(rawUrl, forceNotify) {
             const url = (rawUrl || '').trim();
             const statusEl = document.getElementById('goods-quick-url-status');
@@ -2120,7 +2060,6 @@
             }
         }
 
-        // Get Stylish Fallback Visual Icon & Gradient by Category when no image URL is set
         function getGoodsCategoryFallbackVisual(category) {
             const cat = (category || '').trim();
             if (cat.includes('おやつ')) return { icon: 'fa-cookie-bite', gradient: 'from-amber-400/20 via-orange-400/20 to-yellow-400/20', color: 'text-amber-500' };
@@ -2154,9 +2093,11 @@
             container.innerHTML = '';
 
             const isViewerMode = (sharedGoodsViewerData !== null);
-            const targetList = isViewerMode ? sharedGoodsViewerData.items : appData.goods;
+            const useTranslated = isViewerMode && isSharedGoodsTranslated && Array.isArray(sharedGoodsViewerData.translatedItems);
+            const targetList = isViewerMode
+                ? (useTranslated ? sharedGoodsViewerData.translatedItems : sharedGoodsViewerData.items)
+                : appData.goods;
 
-            // Toggle Viewer vs Editor UI elements
             const viewerBanner = document.getElementById('goods-viewer-banner');
             const editorHeader = document.getElementById('goods-editor-header');
             const guideBox = document.getElementById('goods-3step-guide');
@@ -2171,6 +2112,7 @@
                 const badgeEl = document.getElementById('viewer-goods-count-badge');
                 if (titleEl) titleEl.textContent = `${sharedGoodsViewerData.creator || 'リスナー'} のおすすめ商品カタログ`;
                 if (badgeEl) badgeEl.textContent = `全 ${targetList.length} 点`;
+                updateSharedGoodsTranslationButton();
             } else {
                 if (viewerBanner) viewerBanner.classList.add('hidden');
                 if (editorHeader) editorHeader.classList.remove('hidden');
@@ -2178,7 +2120,6 @@
                 if (shareControls) shareControls.classList.remove('hidden');
             }
 
-            // Zero-State Intuitive Large Add Card
             if (!targetList || targetList.length === 0) {
                 if (isViewerMode) {
                     container.innerHTML = `
@@ -2259,6 +2200,7 @@
                                 <h4 class="font-black text-sm sm:text-base text-slate-800 dark:text-slate-100 line-clamp-2 leading-snug min-h-[2.5rem]">
                                     ${item.title}
                                 </h4>
+                                ${useTranslated && item.originalTitle && item.originalTitle !== item.title ? `<p class="text-[11px] text-slate-400 truncate">${item.originalTitle}</p>` : ''}
                                 ${item.note ? `<p class="text-xs sm:text-sm font-black text-rose-600 dark:text-rose-400 truncate">${item.note}</p>` : ''}
                             </div>
 
@@ -2280,7 +2222,6 @@
                 container.insertAdjacentHTML('beforeend', cardHtml);
             });
 
-            // Append Compact "+ Add More" Card at the end of grid in Editor Mode
             if (!isViewerMode) {
                 container.insertAdjacentHTML('beforeend', `
                     <button type="button" onclick="openGoodsModal()" class="min-h-[220px] rounded-3xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-pink-500 bg-slate-50/50 dark:bg-slate-900/30 hover:bg-pink-500/5 transition flex flex-col items-center justify-center gap-2 p-6 text-slate-500 hover:text-pink-500 cursor-pointer">
@@ -2293,7 +2234,6 @@
             }
         }
 
-        // Open Goods Modal for Adding (index === undefined) or Editing (index >= 0)
         function openGoodsModal(editIndex) {
             const isEdit = (typeof editIndex === 'number' && editIndex >= 0 && appData.goods[editIndex]);
             const idInput = document.getElementById('goods-item-id');
@@ -2386,7 +2326,6 @@
             updateArchiveGoodsCount();
         }
 
-        // Encode Goods List into Shareable Catalog URL
         function generateAndCopyGoodsShareLink() {
             if (!appData.goods || appData.goods.length === 0) {
                 alert('共有リンクを発行する前に、まずは「商品を追加する」から1つ以上商品を登録してください！');
@@ -2395,6 +2334,7 @@
             const isAnon = document.getElementById('goods-share-anon')?.checked;
             const payload = {
                 c: isAnon ? '匿名希望' : (appData.creator || 'リスナー'),
+                l: currentLang || 'ja',
                 g: appData.goods.map(item => ({
                     cat: item.category || '',
                     t: item.title || '',
@@ -2440,54 +2380,167 @@
 
         function decodeGoodsPayloadFromUrl(urlStr) {
             try {
-                const urlObj = new URL(urlStr, window.location.origin);
-                const encodedParam = urlObj.searchParams.get('goods');
+                let encodedParam = null;
+                if (urlStr.includes('?')) {
+                    const urlObj = new URL(urlStr, window.location.origin);
+                    encodedParam = urlObj.searchParams.get('goods');
+                } else {
+                    encodedParam = urlStr.trim();
+                }
                 if (!encodedParam) return null;
-                const jsonStr = decodeURIComponent(escape(atob(decodeURIComponent(encodedParam))));
-                const parsed = JSON.parse(jsonStr);
+
+                const decodedJson = decodeURIComponent(escape(atob(decodeURIComponent(encodedParam))));
+                const parsed = JSON.parse(decodedJson);
                 if (!parsed || !Array.isArray(parsed.g)) return null;
+
                 return {
                     creator: parsed.c || 'リスナー',
-                    items: parsed.g.map(x => ({
-                        category: x.cat || 'おすすめ',
-                        title: x.t || '',
-                        productUrl: x.u || '',
-                        imgUrl: x.i || '',
-                        note: x.n || '',
-                        comment: x.m || ''
-                    }))
+                    lang: parsed.l || '',
+                    items: parsed.g.map(g => ({
+                        category: g.cat || 'おすすめ',
+                        title: g.t || '名称未設定',
+                        productUrl: g.u || '',
+                        imgUrl: g.i || '',
+                        note: g.n || '',
+                        comment: g.m || ''
+                    })),
+                    translatedItems: null
                 };
             } catch (e) {
+                console.warn('Failed to decode goods payload:', e);
                 return null;
             }
         }
 
-        function checkUrlForSharedGoodsCatalog() {
-            const decoded = decodeGoodsPayloadFromUrl(window.location.href);
-            if (decoded) {
-                sharedGoodsViewerData = decoded;
-                switchTab('goods');
+        function detectForeignLanguageInCatalog(catalogData) {
+            if (!catalogData) return false;
+            if (catalogData.lang && catalogData.lang !== 'ja') return true;
+            const sampleText = catalogData.items.map(i => `${i.title} ${i.comment} ${i.note}`).join(' ');
+            const hasKana = /[\u3040-\u309F\u30A0-\u30FF]/.test(sampleText);
+            const hasLatinOrHangulOrThai = /[A-Za-z\uAC00-\uD7AF\u0E00-\u0E7F]/.test(sampleText);
+            return !hasKana && hasLatinOrHangulOrThai;
+        }
+
+        async function translateTextToJapanese(text, sourceLang) {
+            if (!text || !text.trim()) return text;
+            const sl = (sourceLang && sourceLang !== 'ja') ? sourceLang : 'auto';
+            const apiUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=ja&dt=t&q=${encodeURIComponent(text)}`;
+            try {
+                const res = await fetch(apiUrl);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data) && Array.isArray(data[0])) {
+                        return data[0].map(part => part[0] || '').join('');
+                    }
+                }
+            } catch (err) {
+                console.warn('Translation fallback due to error:', err);
+            }
+            return text;
+        }
+
+        async function translateSharedGoodsCatalogToJapanese() {
+            if (!sharedGoodsViewerData || isTranslatingSharedGoods) return;
+            if (Array.isArray(sharedGoodsViewerData.translatedItems)) {
+                isSharedGoodsTranslated = true;
+                renderGoodsGrid();
+                return;
+            }
+
+            isTranslatingSharedGoods = true;
+            updateSharedGoodsTranslationButton();
+
+            try {
+                const srcLang = sharedGoodsViewerData.lang || 'auto';
+                const translatedList = [];
+                for (const item of sharedGoodsViewerData.items) {
+                    const [tCat, tTitle, tNote, tComment] = await Promise.all([
+                        translateTextToJapanese(item.category, srcLang),
+                        translateTextToJapanese(item.title, srcLang),
+                        translateTextToJapanese(item.note, srcLang),
+                        translateTextToJapanese(item.comment, srcLang)
+                    ]);
+                    translatedList.push({
+                        category: tCat || item.category,
+                        title: tTitle || item.title,
+                        originalTitle: item.title,
+                        productUrl: item.productUrl,
+                        imgUrl: item.imgUrl,
+                        note: tNote || item.note,
+                        comment: tComment || item.comment
+                    });
+                }
+                sharedGoodsViewerData.translatedItems = translatedList;
+                isSharedGoodsTranslated = true;
+            } finally {
+                isTranslatingSharedGoods = false;
                 renderGoodsGrid();
             }
         }
 
+        function toggleSharedGoodsTranslation() {
+            if (!sharedGoodsViewerData || isTranslatingSharedGoods) return;
+            if (isSharedGoodsTranslated) {
+                isSharedGoodsTranslated = false;
+                renderGoodsGrid();
+            } else {
+                translateSharedGoodsCatalogToJapanese();
+            }
+        }
+
+        function updateSharedGoodsTranslationButton() {
+            const btnText = document.getElementById('btn-toggle-goods-translation-text');
+            if (!btnText) return;
+            if (isTranslatingSharedGoods) {
+                btnText.textContent = '翻訳中...';
+            } else if (isSharedGoodsTranslated) {
+                btnText.textContent = '原文を表示';
+            } else {
+                btnText.textContent = '日本語に翻訳';
+            }
+        }
+
+        function checkUrlForSharedGoodsCatalog() {
+            const params = new URLSearchParams(window.location.search);
+            const goodsParam = params.get('goods');
+            if (!goodsParam) return;
+
+            const decoded = decodeGoodsPayloadFromUrl(window.location.href);
+            if (decoded) {
+                sharedGoodsViewerData = decoded;
+                isSharedGoodsTranslated = false;
+                switchTab('goods');
+                renderGoodsGrid();
+
+                if (currentLang === 'ja' && detectForeignLanguageInCatalog(decoded)) {
+                    translateSharedGoodsCatalogToJapanese();
+                }
+            }
+        }
+
         function openGoodsCatalogFromInputUrl() {
-            const inputUrl = document.getElementById('goods-import-url-input')?.value.trim();
-            if (!inputUrl) {
-                alert('リスナーから受け取った共有URL（?goods=... を含むURL）を貼り付けてください。');
+            const inputVal = document.getElementById('goods-import-url-input')?.value || '';
+            if (!inputVal.trim()) {
+                alert('共有URLを入力してください。');
                 return;
             }
-            const decoded = decodeGoodsPayloadFromUrl(inputUrl);
+            const decoded = decodeGoodsPayloadFromUrl(inputVal);
             if (!decoded) {
-                alert('有効な共有カタログURLではありませんでした。URLが途中で切れていないかご確認ください。');
+                alert('有効な共有商品リンクではありませんでした。URLを確認してください。');
                 return;
             }
             sharedGoodsViewerData = decoded;
+            isSharedGoodsTranslated = false;
             renderGoodsGrid();
+
+            if (currentLang === 'ja' && detectForeignLanguageInCatalog(decoded)) {
+                translateSharedGoodsCatalogToJapanese();
+            }
         }
 
         function exitGoodsViewerMode() {
             sharedGoodsViewerData = null;
+            isSharedGoodsTranslated = false;
             try {
                 const cleanUrl = window.location.href.split('?')[0];
                 window.history.replaceState({}, document.title, cleanUrl);
@@ -2495,218 +2548,318 @@
             renderGoodsGrid();
         }
 
-        function toggleGlobalBlur(forceState) {
-            globalBlurActive = forceState !== undefined ? forceState : !globalBlurActive;
-            document.getElementById('sidebar-global-blur').checked = globalBlurActive;
-            document.getElementById('global-blur-text').textContent = globalBlurActive ? (i18nDict[currentLang]?.blurOn || 'ぼかし ON') : (i18nDict[currentLang]?.blurOff || 'ぼかし OFF');
+        // =========================================================================
+        // ARCHIVE ANALYTICS ENGINE
+        // =========================================================================
+
+        function updateArchiveGoodsCount() {
+            const el = document.getElementById('stat-goods-count');
+            if (el) el.textContent = String((appData.goods || []).length);
+        }
+
+        function parseCsvRows(csvText) {
+            const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
+            const entries = [];
+            lines.forEach((line, idx) => {
+                if (idx === 0 && (line.includes('タイムスタンプ') || line.includes('Timestamp'))) return;
+                const cleanText = line.replace(/^"|"$/g, '').replace(/""/g, '"');
+                const nameMatch = cleanText.match(/(?:回答者|ニックネーム|名前)[:：]\s*([^\n\r]+)/);
+                const creatorName = nameMatch ? nameMatch[1].trim() : `リスナー #${entries.length + 1}`;
+                entries.push({ creator: creatorName, rawText: cleanText });
+            });
+            return entries;
+        }
+
+        function computeArchiveStatsFromEntries(entries) {
+            parsedIndividualResponses = entries;
+            currentIndividualIndex = 0;
+
+            const totalEl = document.getElementById('stat-total-listeners');
+            const topWorkEl = document.getElementById('stat-top-work-title');
+            const rankingContainer = document.getElementById('archive-ranking-list');
+
+            if (totalEl) totalEl.textContent = String(entries.length);
+
+            const titleCounts = {};
+            entries.forEach(entry => {
+                const lineMatches = entry.rawText.match(/・[^：:\n]+[：:]\s*([^\n（(]+)/g) || [];
+                lineMatches.forEach(m => {
+                    const title = m.replace(/^・[^：:]+[：:]\s*/, '').trim();
+                    if (title && title !== '未設定' && title !== 'SKIP') {
+                        titleCounts[title] = (titleCounts[title] || 0) + 1;
+                    }
+                });
+            });
+
+            const sortedWorks = Object.entries(titleCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+            if (topWorkEl) {
+                topWorkEl.textContent = sortedWorks.length > 0 ? `${sortedWorks[0][0]} (${sortedWorks[0][1]}票)` : '集計データなし';
+            }
+
+            if (rankingContainer) {
+                if (sortedWorks.length === 0) {
+                    rankingContainer.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">集計可能な作品タイトルが見つかりませんでした。</div>`;
+                } else {
+                    rankingContainer.innerHTML = sortedWorks.map(([title, count], idx) => `
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-7 h-7 rounded-full ${idx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-pink-500/15 text-pink-600 dark:text-pink-400'} font-black text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                                <span class="font-extrabold text-xs sm:text-sm truncate">${title}</span>
+                            </div>
+                            <span class="px-3 py-1 bg-pink-500/10 text-pink-600 dark:text-pink-400 font-black text-xs rounded-full shrink-0">${count} 票</span>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const indivViewer = document.getElementById('archive-individual-viewer');
+            const selectEl = document.getElementById('individual-listener-select');
+            if (indivViewer && selectEl) {
+                if (entries.length > 0) {
+                    indivViewer.classList.remove('hidden');
+                    selectEl.innerHTML = entries.map((e, i) => `<option value="${i}">${e.creator}</option>`).join('');
+                    renderSelectedIndividualResponse();
+                } else {
+                    indivViewer.classList.add('hidden');
+                }
+            }
+        }
+
+        function renderSelectedIndividualResponse() {
+            const card = document.getElementById('individual-response-card');
+            const selectEl = document.getElementById('individual-listener-select');
+            if (!card || !parsedIndividualResponses[currentIndividualIndex]) return;
+            if (selectEl) selectEl.value = String(currentIndividualIndex);
+            card.textContent = parsedIndividualResponses[currentIndividualIndex].rawText;
+        }
+
+        function selectIndividualResponse(idxStr) {
+            currentIndividualIndex = parseInt(idxStr, 10) || 0;
+            renderSelectedIndividualResponse();
+        }
+
+        function navigateIndividualResponse(delta) {
+            if (parsedIndividualResponses.length === 0) return;
+            currentIndividualIndex = (currentIndividualIndex + delta + parsedIndividualResponses.length) % parsedIndividualResponses.length;
+            renderSelectedIndividualResponse();
+        }
+
+        async function fetchArchiveCsvFromUrl() {
+            const url = document.getElementById('archive-csv-url')?.value.trim();
+            if (!url) {
+                alert('Googleスプレッドシートの公開CSV URLを入力してください。');
+                return;
+            }
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('Fetch failed');
+                const text = await res.text();
+                const entries = parseCsvRows(text);
+                computeArchiveStatsFromEntries(entries);
+            } catch (err) {
+                alert('CSVの読み込みに失敗しました。URLが「ウェブに公開（CSV形式）」になっているか確認してください。');
+            }
+        }
+
+        function handleArchiveCsvFileUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const entries = parseCsvRows(e.target.result || '');
+                computeArchiveStatsFromEntries(entries);
+            };
+            reader.readAsText(file);
+        }
+
+        function loadSampleArchiveData() {
+            const sampleEntries = [
+                { creator: "さくらもち", rawText: "【#推し活脳内カルテ (ANIME)】\n回答者: さくらもち\n・最推し: 葬送のフリーレン\n・青春: 響け！ユーフォニアム\n・感動: ヴァイオレット・エヴァーガーデン" },
+                { creator: "星屑ナイト", rawText: "【#推し活脳内カルテ (ANIME)】\n回答者: 星屑ナイト\n・最推し: 葬送のフリーレン\n・ロボット・SF: コードギアス 反逆のルルーシュ\n・ギャグ: 銀魂" },
+                { creator: "匿名希望", rawText: "【#推し活脳内カルテ (ANIME)】\n回答者: 匿名希望\n・最推し: 化物語\n・感動: ヴァイオレット・エヴァーガーデン\n・スポーツ: ハイキュー!!" }
+            ];
+            computeArchiveStatsFromEntries(sampleEntries);
+        }
+
+        function resetArchiveStats() {
+            computeArchiveStatsFromEntries([]);
+        }
+
+        // =========================================================================
+        // GOOGLE FORM SUBMISSION, CLIPBOARD, THEME, BLUR, EXPORT & LOCAL STORAGE
+        // =========================================================================
+
+        function copyToClipboardSafely(text) {
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.left = '-9999px';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.warn('execCommand copy failed:', err);
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        function buildFormattedSubmissionText() {
+            const creatorName = isAnonymousSubmit ? '匿名希望' : (appData.creator || '名無しリスナー');
+            const subtitle = appData.subtitle || 'タイトル未設定';
+            const mediaLabel = currentTab.toUpperCase();
+            const categories = getTranslatedCategories(currentTab);
+            const items = appData.tabGrids[currentTab] || [];
+
+            const lines = [
+                `【#推し活脳内カルテ (${mediaLabel})】`,
+                `回答者: ${creatorName}`,
+                `サブタイトル: ${subtitle}`,
+                `--------------------`
+            ];
+
+            categories.forEach((cat, idx) => {
+                const slot = items[idx];
+                if (slot && slot.enabled !== false && slot.title && slot.title.trim()) {
+                    const commentPart = slot.comment ? ` （${slot.comment.trim()}）` : '';
+                    lines.push(`・${cat}: ${slot.title.trim()}${commentPart}`);
+                }
+            });
+
+            return lines.join('\n');
+        }
+
+        function openSubmitModal(type) {
+            currentSubmitType = type || 'grid';
+            const previewEl = document.getElementById('export-text-preview');
+            if (previewEl) previewEl.value = buildFormattedSubmissionText();
+            const modal = document.getElementById('submit-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function closeSubmitModal() {
+            const modal = document.getElementById('submit-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        function toggleAnonymity(checked) {
+            isAnonymousSubmit = !!checked;
+            const previewEl = document.getElementById('export-text-preview');
+            if (previewEl) previewEl.value = buildFormattedSubmissionText();
+        }
+
+        function copyPreviewTextOnly() {
+            const text = document.getElementById('export-text-preview')?.value || '';
+            copyToClipboardSafely(text);
+            const btn = document.getElementById('btn-copy-only');
+            if (btn) {
+                const orig = btn.innerHTML;
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> <span>コピー完了！</span>`;
+                setTimeout(() => { btn.innerHTML = orig; }, 2000);
+            }
+        }
+
+        function copyAndOpenForm() {
+            const text = document.getElementById('export-text-preview')?.value || '';
+            const formUrl = document.getElementById('google-form-url')?.value.trim();
+            copyToClipboardSafely(text);
+
+            if (formUrl) {
+                window.open(formUrl, '_blank', 'noopener,noreferrer');
+            } else {
+                alert('回答テキストをコピーしました！配信者のGoogleフォームURLを入力すると自動でフォームが開きます。');
+            }
+        }
+
+        function changeTheme(themeName) {
+            const body = document.getElementById('app-root-body');
+            const htmlRoot = document.getElementById('html-root');
+            body.classList.remove('theme-light', 'theme-pastel', 'theme-cyber', 'theme-dark');
+            body.classList.add(`theme-${themeName}`);
+
+            if (themeName === 'dark' || themeName === 'cyber') {
+                htmlRoot.classList.add('dark');
+            } else {
+                htmlRoot.classList.remove('dark');
+            }
+        }
+
+        function toggleGlobalBlur(forcedState) {
+            globalBlurActive = (typeof forcedState === 'boolean') ? forcedState : !globalBlurActive;
+            const sidebarCheck = document.getElementById('sidebar-global-blur');
+            const topText = document.getElementById('global-blur-text');
+            if (sidebarCheck) sidebarCheck.checked = globalBlurActive;
+            if (topText) {
+                const dict = i18nDict[currentLang] || i18nDict.ja;
+                topText.textContent = globalBlurActive ? dict.blurOn : dict.blurOff;
+            }
             renderMainGrid();
             renderGoodsGrid();
         }
 
         function handleMetaInputChange() {
-            appData.creator = document.getElementById('cfg-creator').value;
-            appData.subtitle = document.getElementById('cfg-subtitle').value;
+            appData.creator = document.getElementById('cfg-creator')?.value || '';
+            appData.subtitle = document.getElementById('cfg-subtitle')?.value || '';
             updateHeaderBanner();
             saveToLocalStorage();
         }
 
-        function saveToLocalStorage() {
-            localStorage.setItem('oshikatsu_brain_karte_data', JSON.stringify(appData));
+        function clearCurrentGrid() {
+            if (!appData.tabGrids[currentTab]) return;
+            appData.tabGrids[currentTab] = Array.from({length: 18}, (_, i) => ({ id: i, title: "", imgUrl: "", comment: "", enabled: true }));
+            saveToLocalStorage();
+            renderMainGrid();
         }
 
-        function loadFromLocalStorage() {
-            const saved = localStorage.getItem('oshikatsu_brain_karte_data');
-            if (saved) {
-                try {
-                    const parsed = JSON.parse(saved);
-                    appData = parsed;
-                    if (!appData.tabGrids) appData.tabGrids = {};
-                    ['anime', 'animemovie', 'movie', 'manga'].forEach(tab => {
-                        if (!appData.tabGrids[tab]) {
-                            appData.tabGrids[tab] = Array.from({length: 18}, (_, i) => ({ id: i, title: "", imgUrl: "", comment: "", enabled: true }));
-                        } else {
-                            while (appData.tabGrids[tab].length < 18) {
-                                appData.tabGrids[tab].push({ id: appData.tabGrids[tab].length, title: "", imgUrl: "", comment: "", enabled: true });
-                            }
-                            appData.tabGrids[tab].forEach(slot => {
-                                if (slot.enabled === undefined) slot.enabled = true;
-                            });
-                        }
-                    });
-                    if (!Array.isArray(appData.goods)) appData.goods = [];
-                    document.getElementById('cfg-creator').value = appData.creator || '';
-                    document.getElementById('cfg-subtitle').value = appData.subtitle || '';
-                } catch (e) {
-                    console.error('Failed to parse saved state:', e);
+        function loadSampleData() {
+            const samples = [
+                { title: "葬送のフリーレン", imgUrl: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-n1fmjVj4VYFJ.jpg", comment: "旅の余韻が最高に沁みる名作" },
+                { title: "名探偵コナン", imgUrl: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx235-l2e202c3t511.jpg", comment: "毎年映画が楽しみ！" },
+                { title: "響け！ユーフォニアム", imgUrl: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20912-265265.jpg", comment: "青春の熱量がすごい" }
+            ];
+            samples.forEach((s, idx) => {
+                if (appData.tabGrids[currentTab][idx]) {
+                    appData.tabGrids[currentTab][idx] = { id: idx, title: s.title, imgUrl: s.imgUrl, comment: s.comment, enabled: true };
                 }
-            }
+            });
+            saveToLocalStorage();
+            renderMainGrid();
         }
 
-        function changeTheme(themeName) {
-            document.body.className = `theme-${themeName} min-h-full flex flex-col antialiased selection:bg-pink-500 selection:text-white`;
-        }
-
-        // Export Grid Image (Temporarily hides OFF cards & toggle buttons so only active cards pack cleanly)
-        function exportGridImage() {
-            const container = document.getElementById('capture-container');
-            if (!container) return;
-
-            window.scrollTo(0, 0);
-
-            const disabledCards = container.querySelectorAll('.grid-slot-card[data-slot-enabled="false"]');
-            const toggleBtns = container.querySelectorAll('.slot-toggle-btn');
-
-            disabledCards.forEach(card => card.style.display = 'none');
-            toggleBtns.forEach(btn => btn.style.display = 'none');
-
-            html2canvas(container, {
-                scale: 2,
-                useCORS: true,
-                allowTaint: false,
-                scrollX: 0,
-                scrollY: 0,
-                backgroundColor: null,
-                windowWidth: document.documentElement.offsetWidth,
-                windowHeight: document.documentElement.offsetHeight
-            }).then(canvas => {
-                disabledCards.forEach(card => card.style.display = '');
-                toggleBtns.forEach(btn => btn.style.display = '');
-
+        async function exportGridImage() {
+            const target = document.getElementById('capture-container');
+            if (!target || typeof html2canvas === 'undefined') return;
+            try {
+                const canvas = await html2canvas(target, { useCORS: true, scale: 2, backgroundColor: null });
                 const link = document.createElement('a');
-                link.download = `推し活脳内カルテ_${currentTab}_${Date.now()}.png`;
+                link.download = `oshikatsu_karte_${currentTab}.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
-            }).catch(err => {
-                disabledCards.forEach(card => card.style.display = '');
-                toggleBtns.forEach(btn => btn.style.display = '');
-                console.error('Canvas generation error:', err);
-                alert('画像の保存に失敗しました。');
-            });
-        }
-
-        function openSubmitModal(type) {
-            currentSubmitType = type || 'grid';
-            generateSubmitPreviewText();
-            document.getElementById('submit-modal').classList.remove('opacity-0', 'pointer-events-none');
-        }
-
-        function closeSubmitModal() {
-            document.getElementById('submit-modal').classList.add('opacity-0', 'pointer-events-none');
-        }
-
-        function copyToClipboardSafely(text) {
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).catch(() => {
-                    const copyText = document.getElementById('export-text-preview');
-                    copyText.select();
-                    document.execCommand('copy');
-                });
-            } else {
-                const copyText = document.getElementById('export-text-preview');
-                copyText.select();
-                document.execCommand('copy');
+            } catch (err) {
+                console.error('Image export failed:', err);
+                alert('画像保存中にエラーが発生しました。');
             }
         }
 
-        function copyAndOpenForm() {
-            const copyText = document.getElementById('export-text-preview');
-            copyToClipboardSafely(copyText.value);
-
-            // Rich visual button feedback
-            const btn = document.getElementById('btn-copy-and-open-main');
-            const btnText = document.getElementById('btn-copy-and-open-text');
-            if (btn && btnText) {
-                const originalText = btnText.textContent;
-                btn.classList.remove('from-pink-500', 'to-purple-600');
-                btn.classList.add('from-emerald-500', 'to-teal-600');
-                btnText.textContent = '✅ コピー完了！フォームを開いています…';
-
-                setTimeout(() => {
-                    btn.classList.remove('from-emerald-500', 'to-teal-600');
-                    btn.classList.add('from-pink-500', 'to-purple-600');
-                    btnText.textContent = originalText;
-                }, 3000);
-            }
-
-            const formUrl = document.getElementById('google-form-url').value;
-            if (formUrl && formUrl.trim()) {
-                setTimeout(() => {
-                    window.open(formUrl, '_blank');
-                }, 350);
-            } else {
-                alert('回答テキストをクリップボードにコピーしました！配信者のGoogleフォームURLを入力すると自動でフォームページも開きます。');
-            }
+        function openGuideModal(subTab) {
+            const modal = document.getElementById('guide-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            switchGuideSubTab(subTab || 'listener');
         }
 
-        function copyPreviewTextOnly() {
-            const copyText = document.getElementById('export-text-preview');
-            copyToClipboardSafely(copyText.value);
-            const btn = document.getElementById('btn-copy-only');
-            if (btn) {
-                const origHtml = btn.innerHTML;
-                btn.innerHTML = '<i class="fa-solid fa-check text-emerald-500"></i> <span>コピー完了！</span>';
-                setTimeout(() => {
-                    btn.innerHTML = origHtml;
-                }, 2000);
-            }
-        }
-
-        function toggleAnonymity(checked) {
-            isAnonymousSubmit = checked;
-            generateSubmitPreviewText();
-        }
-
-        // Generates Submission Text excluding OFF (skipped) categories
-        function generateSubmitPreviewText() {
-            const creator = isAnonymousSubmit ? '匿名希望' : (appData.creator || '未設定');
-
-            if (currentSubmitType === 'goods') {
-                let textData = `【#推し活脳内カルテ おすすめ商品回答】\n作成者: ${creator}\n\n`;
-                if (appData.goods.length === 0) {
-                    textData += `(登録商品なし)\n`;
-                } else {
-                    appData.goods.forEach((item, idx) => {
-                        textData += `${idx + 1}. [${item.category}] ${item.title}`;
-                        if (item.note) textData += ` (${item.note})`;
-                        if (item.comment) textData += ` - ${item.comment}`;
-                        textData += `\n`;
-                    });
-                }
-                document.getElementById('export-text-preview').value = textData;
-            } else {
-                const categories = getTranslatedCategories(currentTab);
-                const currentItems = appData.tabGrids[currentTab] || [];
-
-                let textData = `【#推し活脳内カルテ 回答】\n作成者: ${creator}\nメディア: ${currentTab.toUpperCase()}\n\n`;
-                let activeNum = 1;
-                categories.forEach((cat, idx) => {
-                    const item = currentItems[idx];
-                    if (item && item.enabled === false) {
-                        return; // Skip OFF category
-                    }
-                    textData += `${activeNum}. [${cat}] ${item && item.title ? item.title : '未設定'}\n`;
-                    activeNum++;
-                });
-
-                document.getElementById('export-text-preview').value = textData;
-            }
-        }
-
-        function openGuideModal(initialSubTab) {
-            switchGuideSubTab(initialSubTab || 'listener');
-            document.getElementById('guide-modal').classList.remove('opacity-0', 'pointer-events-none');
-        }
         function closeGuideModal() {
-            document.getElementById('guide-modal').classList.add('opacity-0', 'pointer-events-none');
+            const modal = document.getElementById('guide-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
         }
 
-        function switchGuideSubTab(subTab) {
+        function switchGuideSubTab(tab) {
             const listenerBtn = document.getElementById('guide-subtab-listener');
             const streamerBtn = document.getElementById('guide-subtab-streamer');
             const listenerContent = document.getElementById('guide-content-listener');
             const streamerContent = document.getElementById('guide-content-streamer');
 
-            if (subTab === 'streamer') {
+            if (tab === 'streamer') {
                 streamerBtn.className = 'py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm bg-pink-500 text-white shadow transition flex items-center justify-center gap-1.5';
                 listenerBtn.className = 'py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm text-slate-600 dark:text-slate-300 hover:text-pink-500 transition flex items-center justify-center gap-1.5';
                 listenerContent.classList.add('hidden');
@@ -2719,378 +2872,126 @@
             }
         }
 
-        function copyTemplateText(textareaId, btnElem) {
-            const textarea = document.getElementById(textareaId);
-            if (!textarea) return;
-            copyToClipboardSafely(textarea.value);
-            if (btnElem) {
-                const origHtml = btnElem.innerHTML;
-                btnElem.innerHTML = '<i class="fa-solid fa-check"></i> <span>コピー完了！</span>';
-                btnElem.classList.add('bg-emerald-600');
-                setTimeout(() => {
-                    btnElem.innerHTML = origHtml;
-                    btnElem.classList.remove('bg-emerald-600');
-                }, 2000);
+        function copyTemplateText(textareaId, btnEl) {
+            const text = document.getElementById(textareaId)?.value || '';
+            copyToClipboardSafely(text);
+            if (btnEl) {
+                const orig = btnEl.innerHTML;
+                btnEl.innerHTML = `<i class="fa-solid fa-check"></i> <span>コピー完了！</span>`;
+                setTimeout(() => { btnEl.innerHTML = orig; }, 2000);
             }
         }
 
         function openTermsModal() {
             document.getElementById('terms-modal').classList.remove('opacity-0', 'pointer-events-none');
         }
+
         function closeTermsModal() {
             document.getElementById('terms-modal').classList.add('opacity-0', 'pointer-events-none');
         }
 
-        function updateArchiveGoodsCount() {
-            const statElem = document.getElementById('stat-goods-count');
-            const count = Array.isArray(appData.goods) ? appData.goods.length : 0;
-            const unitText = i18nDict[currentLang]?.unitItems || '点';
-            if (statElem) statElem.innerHTML = `${count} <span class="text-xs text-slate-400 font-normal" data-i18n="unitItems">${unitText}</span>`;
+        // Local Storage Persistence
+        const STORAGE_KEY = 'oshikatsu_brain_karte_v1';
+        const SAVED_LIST_KEY = 'oshikatsu_brain_karte_snapshots';
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {}
         }
 
-        function clearCurrentGrid() {
-            if (confirm('現在のタブのカードをリセットしますか？')) {
-                appData.tabGrids[currentTab] = Array.from({length: 18}, (_, i) => ({ id: i, title: "", imgUrl: "", comment: "", enabled: true }));
-                saveToLocalStorage();
-                renderMainGrid();
-            }
-        }
-
-        function loadSampleData() {
-            appData.creator = "葵杏くれは";
-            appData.subtitle = "私の人生に影響を与えた作品リスト";
-            document.getElementById('cfg-creator').value = appData.creator;
-            document.getElementById('cfg-subtitle').value = appData.subtitle;
-            saveToLocalStorage();
-            updateHeaderBanner();
-            renderMainGrid();
+        function loadFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.tabGrids) {
+                        appData = Object.assign(appData, parsed);
+                        const creatorInput = document.getElementById('cfg-creator');
+                        const subtitleInput = document.getElementById('cfg-subtitle');
+                        if (creatorInput) creatorInput.value = appData.creator || '';
+                        if (subtitleInput) subtitleInput.value = appData.subtitle || '';
+                    }
+                }
+            } catch (e) {}
         }
 
         function saveCurrentKarteToLocalStorage() {
-            saveToLocalStorage();
-            alert('現在のカルテをブラウザに保存しました！');
-            renderSavedKartesList();
+            try {
+                const list = JSON.parse(localStorage.getItem(SAVED_LIST_KEY) || '[]');
+                list.unshift({
+                    savedAt: new Date().toLocaleString(),
+                    title: `${appData.creator || 'ユーザー'} - ${appData.subtitle || '無題'}`,
+                    data: JSON.parse(JSON.stringify(appData))
+                });
+                localStorage.setItem(SAVED_LIST_KEY, JSON.stringify(list.slice(0, 10)));
+                renderSavedKartesList();
+            } catch (e) {}
         }
 
         function renderSavedKartesList() {
             const container = document.getElementById('saved-kartes-list');
             if (!container) return;
-            container.innerHTML = `
-                <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs flex justify-between items-center">
-                    <div>
-                        <p class="font-bold text-slate-800 dark:text-slate-100">${appData.subtitle || 'タイトル未設定カルテ'}</p>
-                        <p class="text-[10px] text-slate-400">作成者: ${appData.creator || '匿名'}</p>
+            const list = JSON.parse(localStorage.getItem(SAVED_LIST_KEY) || '[]');
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">手動保存されたデータはまだありません。</p>`;
+                return;
+            }
+            container.innerHTML = list.map((entry, idx) => `
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                        <p class="font-bold truncate">${entry.title}</p>
+                        <p class="text-[10px] text-slate-400">${entry.savedAt}</p>
                     </div>
-                    <span class="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-extrabold px-2 py-0.5 rounded-md">保存済み</span>
+                    <button onclick="restoreSavedKarte(${idx})" class="px-3 py-1.5 bg-pink-500 text-white font-bold rounded-xl shrink-0">復元</button>
                 </div>
-            `;
+            `).join('');
+        }
+
+        function restoreSavedKarte(idx) {
+            const list = JSON.parse(localStorage.getItem(SAVED_LIST_KEY) || '[]');
+            if (list[idx] && list[idx].data) {
+                appData = list[idx].data;
+                saveToLocalStorage();
+                loadFromLocalStorage();
+                renderMainGrid();
+                renderGoodsGrid();
+                updateHeaderBanner();
+                switchTab('anime');
+            }
         }
 
         function exportKarteToJson() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData));
-            const dlAnchor = document.createElement('a');
-            dlAnchor.setAttribute("href", dataStr);
-            dlAnchor.setAttribute("download", `oshikatsu_karte_backup_${Date.now()}.json`);
-            dlAnchor.click();
+            const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `oshikatsu_karte_backup.json`;
+            a.click();
+            URL.revokeObjectURL(url);
         }
 
         function importKarteFromJson(event) {
-            const file = event.target.files[0];
+            const file = event.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(e) {
                 try {
-                    appData = JSON.parse(e.target.result);
-                    saveToLocalStorage();
-                    renderMainGrid();
-                    renderGoodsGrid();
-                    updateHeaderBanner();
-                    updateArchiveGoodsCount();
-                    alert('バックアップデータを読み込みました！');
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && parsed.tabGrids) {
+                        appData = parsed;
+                        saveToLocalStorage();
+                        loadFromLocalStorage();
+                        renderMainGrid();
+                        renderGoodsGrid();
+                        updateHeaderBanner();
+                        switchTab('anime');
+                    }
                 } catch (err) {
-                    alert('ファイルの読み込みに失敗しました。');
+                    alert('JSONファイルの読み込みに失敗しました。');
                 }
             };
             reader.readAsText(file);
-        }
-
-        function handleLocalCsvUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                parseAndDisplayCsvStats(e.target.result);
-            };
-            reader.readAsText(file);
-        }
-
-        async function fetchSheetCsvData() {
-            const url = document.getElementById('csv-url-input').value;
-            if (!url || !url.trim()) {
-                alert('Googleスプレッドシートの公開CSV URLを入力してください。');
-                return;
-            }
-            try {
-                const res = await fetch(url);
-                if (!res.ok) throw new Error('Network error');
-                const text = await res.text();
-                parseAndDisplayCsvStats(text);
-            } catch (err) {
-                alert('CSVデータの取得に失敗しました。URLが公開設定になっているかご確認ください。');
-            }
-        }
-
-        function parseAndDisplayCsvStats(csvText) {
-            if (!csvText || !csvText.trim()) return;
-
-            const rows = [];
-            let currentRow = [];
-            let currentCell = '';
-            let inQuotes = false;
-
-            for (let i = 0; i < csvText.length; i++) {
-                const char = csvText[i];
-                const nextChar = csvText[i + 1];
-
-                if (char === '"') {
-                    if (inQuotes && nextChar === '"') {
-                        currentCell += '"';
-                        i++;
-                    } else {
-                        inQuotes = !inQuotes;
-                    }
-                } else if (char === ',' && !inQuotes) {
-                    currentRow.push(currentCell.trim());
-                    currentCell = '';
-                } else if ((char === '\r' || char === '\n') && !inQuotes) {
-                    if (char === '\r' && nextChar === '\n') i++;
-                    currentRow.push(currentCell.trim());
-                    if (currentRow.some(c => c !== '')) rows.push(currentRow);
-                    currentRow = [];
-                    currentCell = '';
-                } else {
-                    currentCell += char;
-                }
-            }
-            if (currentCell || currentRow.length > 0) {
-                currentRow.push(currentCell.trim());
-                if (currentRow.some(c => c !== '')) rows.push(currentRow);
-            }
-
-            if (rows.length <= 1) {
-                alert('有効な回答データが見つかりませんでした。');
-                return;
-            }
-
-            const dataRows = rows.slice(1);
-            const listenerCount = dataRows.length;
-            const titleCounts = {};
-            const individualResponses = [];
-
-            dataRows.forEach((row, rIdx) => {
-                const contentColumn = row.slice(1).join('\n');
-                const lines = contentColumn.split('\n');
-
-                let userName = 'リスナー' + (rIdx + 1);
-                let mediaName = '';
-                let userTitlesSet = new Set();
-                let userFullList = [];
-
-                lines.forEach(line => {
-                    const trimmed = line.trim();
-                    if (!trimmed) return;
-
-                    if (trimmed.startsWith('作成者:')) {
-                        const parsedName = trimmed.replace('作成者:', '').trim();
-                        if (parsedName) userName = parsedName;
-                        return;
-                    }
-                    if (trimmed.startsWith('メディア:')) {
-                        mediaName = trimmed.replace('メディア:', '').trim();
-                        return;
-                    }
-                    if (trimmed.startsWith('【')) return;
-
-                    const match = trimmed.match(/^\d+\.\s*(?:\[([^\]]+)\]\s*)?(.+)$/);
-                    if (match && match[2]) {
-                        const category = match[1] || '';
-                        const title = match[2].trim();
-                        if (title && title !== '未設定' && title !== 'N/A') {
-                            userTitlesSet.add(title);
-                            userFullList.push({ category, title });
-                        }
-                    }
-                });
-
-                userTitlesSet.forEach(title => {
-                    titleCounts[title] = (titleCounts[title] || 0) + 1;
-                });
-
-                individualResponses.push({
-                    userName,
-                    mediaName,
-                    items: userFullList
-                });
-            });
-
-            const sortedTitles = Object.entries(titleCounts).sort((a, b) => b[1] - a[1]);
-
-            const listenerElem = document.getElementById('stat-listener-count');
-            const topWorkElem = document.getElementById('stat-top-work');
-            if (listenerElem) listenerElem.innerHTML = `${listenerCount} <span class="text-xs text-slate-400 font-normal">名</span>`;
-            if (topWorkElem) topWorkElem.textContent = sortedTitles.length > 0 ? sortedTitles[0][0] : '未集計';
-
-            const rankingContainer = document.getElementById('stat-ranking-container');
-            if (rankingContainer) {
-                rankingContainer.innerHTML = '';
-                if (sortedTitles.length === 0) {
-                    rankingContainer.innerHTML = `<div class="p-4 bg-slate-50 dark:bg-slate-900/40 rounded-xl text-center text-xs text-slate-400">有効な作品名が集計されませんでした。</div>`;
-                } else {
-                    sortedTitles.slice(0, 5).forEach(([title, count], rank) => {
-                        const rankBadges = ['bg-amber-400 text-amber-950', 'bg-slate-300 text-slate-900', 'bg-amber-600 text-white', 'bg-slate-200 text-slate-700', 'bg-slate-200 text-slate-700'];
-                        rankingContainer.insertAdjacentHTML('beforeend', `
-                            <div class="p-3 bg-slate-100 dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs sm:text-sm">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <span class="w-6 h-6 rounded-lg ${rankBadges[rank] || 'bg-slate-200'} font-black text-xs flex items-center justify-center shrink-0">${rank + 1}</span>
-                                    <span class="font-bold text-slate-800 dark:text-slate-100 truncate">${title}</span>
-                                </div>
-                                <span class="font-black text-pink-500 shrink-0 ml-2">${count} 票</span>
-                            </div>
-                        `);
-                    });
-                }
-            }
-
-            parsedIndividualResponses = individualResponses;
-            currentIndividualIndex = 0;
-            renderIndividualResponsePagination();
-
-            alert(`CSVデータを読み込みました！（集計対象: ${listenerCount}名）`);
-        }
-
-        // Paginated Single-Listener Card Grid Renderer
-        function renderIndividualResponsePagination() {
-            const indContainer = document.getElementById('individual-responses-container');
-            const indCountElem = document.getElementById('individual-responses-count');
-            const paginationBar = document.getElementById('individual-pagination-bar');
-            const dropdown = document.getElementById('listener-select-dropdown');
-            const indicator = document.getElementById('listener-page-indicator');
-            const prevBtn = document.getElementById('btn-prev-listener');
-            const nextBtn = document.getElementById('btn-next-listener');
-
-            const total = parsedIndividualResponses.length;
-            if (indCountElem) indCountElem.textContent = `${total} 件`;
-
-            if (total === 0) {
-                if (paginationBar) paginationBar.classList.add('hidden');
-                if (indContainer) {
-                    indContainer.innerHTML = `<div class="p-6 bg-slate-50 dark:bg-slate-900/40 rounded-2xl text-center text-xs sm:text-sm text-slate-400">CSVデータを読み込むと、各リスナーの選出リストが大きく見やすいカード形式で表示されます。</div>`;
-                }
-                return;
-            }
-
-            if (paginationBar) paginationBar.classList.remove('hidden');
-
-            if (dropdown) {
-                dropdown.innerHTML = '';
-                parsedIndividualResponses.forEach((resp, idx) => {
-                    const opt = document.createElement('option');
-                    opt.value = idx;
-                    opt.textContent = `${idx + 1}. ${resp.userName} (${resp.items.length}件)`;
-                    if (idx === currentIndividualIndex) opt.selected = true;
-                    dropdown.appendChild(opt);
-                });
-            }
-
-            if (indicator) indicator.textContent = `${currentIndividualIndex + 1} / ${total} 名`;
-            if (prevBtn) prevBtn.disabled = (currentIndividualIndex <= 0);
-            if (nextBtn) nextBtn.disabled = (currentIndividualIndex >= total - 1);
-
-            const currentResp = parsedIndividualResponses[currentIndividualIndex];
-            if (!indContainer || !currentResp) return;
-
-            const gridCardsHtml = currentResp.items.length > 0
-                ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
-                    ${currentResp.items.map((it, i) => `
-                        <div class="p-3.5 bg-white dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-1.5">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-5 h-5 rounded-full bg-pink-500/15 text-pink-600 dark:text-pink-400 font-black text-xs flex items-center justify-center shrink-0">${i + 1}</span>
-                                ${it.category ? `<span class="px-2 py-0.5 bg-purple-500/10 text-purple-600 dark:text-purple-300 rounded-md font-extrabold text-xs truncate">${it.category}</span>` : ''}
-                            </div>
-                            <div class="font-black text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-snug break-words">
-                                ${it.title}
-                            </div>
-                        </div>
-                    `).join('')}
-                   </div>`
-                : `<div class="p-6 text-center text-sm text-slate-400">登録された作品項目がありません</div>`;
-
-            indContainer.innerHTML = `
-                <div class="p-4 sm:p-6 bg-slate-100/80 dark:bg-slate-900/90 rounded-3xl border-2 border-pink-400/30 space-y-4">
-                    <div class="flex flex-wrap justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800 gap-2">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 text-white font-black text-sm flex items-center justify-center shadow">
-                                <i class="fa-solid fa-user"></i>
-                            </div>
-                            <div>
-                                <div class="font-black text-base sm:text-lg text-slate-800 dark:text-slate-100">${currentResp.userName}</div>
-                                ${currentResp.mediaName ? `<span class="text-xs font-bold text-slate-500">メディア: ${currentResp.mediaName}</span>` : ''}
-                            </div>
-                        </div>
-                        <span class="text-xs sm:text-sm bg-pink-500 text-white px-3.5 py-1 rounded-full font-black shadow-sm">
-                            回答項目数: ${currentResp.items.length}件
-                        </span>
-                    </div>
-                    ${gridCardsHtml}
-                </div>
-            `;
-        }
-
-        function selectIndividualResponse(index) {
-            if (index >= 0 && index < parsedIndividualResponses.length) {
-                currentIndividualIndex = index;
-                renderIndividualResponsePagination();
-            }
-        }
-
-        function navigateIndividualResponse(delta) {
-            const nextIdx = currentIndividualIndex + delta;
-            if (nextIdx >= 0 && nextIdx < parsedIndividualResponses.length) {
-                currentIndividualIndex = nextIdx;
-                renderIndividualResponsePagination();
-            }
-        }
-
-        function clearCsvStats() {
-            const urlInput = document.getElementById('csv-url-input');
-            const fileInput = document.getElementById('csv-file-upload');
-            if (urlInput) urlInput.value = '';
-            if (fileInput) fileInput.value = '';
-            
-            const listenerElem = document.getElementById('stat-listener-count');
-            const topWorkElem = document.getElementById('stat-top-work');
-            if (listenerElem) listenerElem.innerHTML = `0 <span class="text-xs text-slate-400 font-normal">名</span>`;
-            if (topWorkElem) topWorkElem.textContent = '未集計';
-            
-            const rankingContainer = document.getElementById('stat-ranking-container');
-            if (rankingContainer) {
-                rankingContainer.innerHTML = `
-                    <div class="p-4 bg-slate-50 dark:bg-slate-900/40 rounded-2xl text-center text-xs text-slate-400">
-                        CSVデータを読み込むとここにランキングが表示されます。
-                    </div>
-                `;
-            }
-
-            parsedIndividualResponses = [];
-            currentIndividualIndex = 0;
-            renderIndividualResponsePagination();
-        }
-
-        function loadSampleStats() {
-            const sampleCsv = `タイムスタンプ,回答
-2026/11/11 8:49:17 PM,"【#推し活脳内カルテ 回答】\n作成者: 葵杏くれは\nメディア: ANIME\n\n1. [最推し] ONE PIECE\n2. [長寿アニメ] 名探偵コナン\n3. [青春] ハイキュー!!\n4. [アクション] 鬼滅の刃\n5. [ギャグ] 銀魂"
-2026/11/11 8:50:00 PM,"【#推し活脳内カルテ 回答】\n作成者: 匿名希望\nメディア: ANIME\n\n1. [最推し] 葬送のフリーレン\n2. [長寿アニメ] ONE PIECE\n3. [青春] ハイキュー!!\n4. [感動] ヴァイオレット・エヴァーガーデン\n5. [ギャグ] SPY×FAMILY"`;
-            parseAndDisplayCsvStats(sampleCsv);
         }
     </script>
 </body>
